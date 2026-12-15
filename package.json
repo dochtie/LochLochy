@@ -1,0 +1,12 @@
+{
+  "name": "depths-of-loch-lochy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "build": "node --check server.mjs && node -e \"import('node:fs').then(fs=>{if(!fs.readFileSync('index.html','utf8').includes('Depths of Loch Lochy'))process.exit(1);console.log('Build OK');})\"",
+    "lint": "node --check server.mjs"
+  }
+}

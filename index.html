@@ -61,8 +61,8 @@
   }
   .float-ui { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); width: min(460px, 94%); z-index: 3; pointer-events: none; display: grid; gap: 8px; }
   .hint, .cast, .reel, .toast {
-    background: rgba(8, 16, 16, 0.78); border: 1px solid var(--line); color: var(--ink);
-    border-radius: 14px; padding: 8px 12px; text-align: center; backdrop-filter: blur(4px);
+    background: rgba(8, 16, 16, 0.88); border: 1px solid var(--line); color: var(--ink);
+    border-radius: 14px; padding: 8px 12px; text-align: center;
   }
   .hint { font-size: 14px; }
   .cast-track, .tens {
@@ -138,8 +138,8 @@
   }
   .start-card {
     pointer-events: auto; width: min(640px, 100%); text-align: center; padding: 28px 28px 22px;
-    background: rgba(8, 16, 16, 0.72); border: 1px solid var(--line); border-radius: 22px;
-    box-shadow: 0 20px 70px rgba(0,0,0,0.35); backdrop-filter: blur(6px);
+    background: rgba(8, 16, 16, 0.84); border: 1px solid var(--line); border-radius: 22px;
+    box-shadow: 0 20px 70px rgba(0,0,0,0.35);
   }
   .eyebrow { letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); font-size: 12px; margin: 0 0 8px; }
   h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(46px, 8vw, 84px); line-height: 0.88; margin: 0; color: #f7f3ea; text-shadow: 0 10px 30px rgba(0,0,0,0.35); }
@@ -178,18 +178,68 @@
   .badge { border-radius: 999px; padding: 3px 8px; font-size: 12px; background: #1a2622; border: 1px solid rgba(255,255,255,0.08); }
   .badge.common { color: #c5d2cb; } .badge.uncommon { color: #8ee0b0; } .badge.rare { color: #8ec5ff; }
   .badge.epic { color: #d2b0ff; } .badge.legendary { color: #f0d48a; } .badge.mythic { color: #ff9d92; }
+  .badge.shiny {
+    color: #fff2b2;
+    background: linear-gradient(135deg, #543b0e, #2b2144);
+    border: 1px solid #f5d87e;
+    box-shadow: 0 0 12px rgba(245, 216, 126, 0.32);
+    font-weight: 750;
+    letter-spacing: 0.04em;
+  }
+  .card.shiny {
+    border-color: #f6dc8b;
+    background: linear-gradient(180deg, #21373d, #111c26 55%, #1c1812);
+    box-shadow: 0 0 0 1px rgba(246, 220, 139, 0.35), 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 38px rgba(240, 212, 138, 0.2);
+  }
+  .card.shiny h3 { color: #fff1b8; text-shadow: 0 0 18px rgba(240, 212, 138, 0.4); }
+  .banner.shiny #bannerMain {
+    color: #fff4bc;
+    text-shadow: 0 0 24px rgba(245, 216, 126, 0.85), 0 4px 18px rgba(0, 0, 0, 0.75);
+  }
+  .banner.shiny #bannerSub { color: #ffe594; }
+  .reel-head .shiny-name { color: #ffe999; font-weight: 750; }
+  .dex-shiny-summary {
+    display: flex; justify-content: space-between; align-items: center;
+    margin: 0; font-size: 13px; color: #f0d48a;
+  }
+  .dex-shiny-summary b { font-variant-numeric: tabular-nums; color: #fff2b2; }
   .sheet.wide { width: min(1040px, 100%); max-height: min(92vh, 900px); display: flex; flex-direction: column; }
-  .filters { display: flex; gap: 6px; flex-wrap: wrap; }
+  .filters { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
   .filters input, .filters select { flex: 1; min-width: 120px; background: #061014; color: white; border: 1px solid #345058; border-radius: 8px; padding: 8px; }
+  .dex-shiny-toggle { flex: 0 0 auto; padding: 8px 12px; border-radius: 8px; }
+  .dex-shiny-toggle[aria-pressed="true"] {
+    background: linear-gradient(#f0d48a, #c4963a); color: #261806; border-color: #f6dc8b; font-weight: 750;
+  }
   .dex-grid { overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; min-height: 0; }
   .dex-card { background: #0e1c20; border-radius: 10px; padding: 6px; border: 1px solid rgba(255,255,255,0.06); }
+  .dex-card.has-shiny { border-color: rgba(240, 212, 138, 0.45); }
+  .dex-card.showing-shiny {
+    border-color: #f4d67c;
+    background: linear-gradient(180deg, #1b2422, #121822);
+    box-shadow: inset 0 0 0 1px rgba(244, 214, 124, 0.2);
+  }
   .dex-card canvas { width: 100%; height: 72px; border-radius: 8px; display: block; }
+  .dex-card-head { display: flex; justify-content: space-between; align-items: center; gap: 4px; margin-top: 4px; }
   .dex-card .nm { font-size: 13px; margin-top: 4px; }
-  .dex-card .sub { color: var(--muted); font-size: 11px; }
+  .dex-card-head .nm { margin-top: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dex-card.showing-shiny .nm { color: #fff0b4; }
+  .shiny-pill-btn {
+    flex: 0 0 auto; font-size: 11px; line-height: 1.2; padding: 2px 7px; border-radius: 999px;
+    border: 1px solid rgba(240, 212, 138, 0.55); background: rgba(240, 212, 138, 0.14); color: #ffe7a8;
+  }
+  .shiny-pill-btn[aria-pressed="true"] {
+    background: linear-gradient(#f0d48a, #c4963a); color: #261806; border-color: #f6dc8b; font-weight: 750;
+  }
+  .dex-card .sub { color: var(--muted); font-size: 11px; margin-top: 2px; }
   .victory {
     position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 18px; text-align: center;
     background: radial-gradient(ellipse at center, rgba(24, 32, 18, 0.9), rgba(4, 6, 4, 0.94));
   }
+  .victory.shiny {
+    background: radial-gradient(ellipse at center, rgba(64, 48, 16, 0.92), rgba(14, 12, 22, 0.96));
+  }
+  .victory.shiny h2 { color: #fff3b8; text-shadow: 0 0 28px rgba(245, 214, 120, 0.55); }
+  .victory.shiny canvas { border: 1px solid #f5d87e; box-shadow: 0 0 36px rgba(245, 216, 126, 0.3); }
   .victory-card { width: min(760px, 100%); }
   .victory h2 { font-family: var(--serif); font-size: clamp(32px, 5vw, 58px); color: #f4e7c4; margin: 8px 0; line-height: 0.95; }
   .byline { color: var(--gold); font-family: var(--serif); font-size: clamp(18px, 2.5vw, 24px); }
@@ -280,6 +330,7 @@
         <div class="panel-b">
           <p class="dex-count"><span id="dexCountBig">0</span> / 150</p>
           <div class="dex-bar"><div id="dexBar"></div></div>
+          <p class="dex-shiny-summary"><span>&#10024; Shiny Fishdex</span><b><span id="shinyCountBig">0</span> / 150</b></p>
           <button id="dexOpen" class="primary" type="button">Open Fishdex</button>
           <div class="mini-stats" id="statsBox"></div>
           <div class="row-actions">
@@ -299,8 +350,8 @@
     <p class="creator">Created by Liam</p>
     <p class="meta" id="startMeta"></p>
     <div class="start-actions">
-      <button id="startPlay" class="primary" type="button">Cast Off</button>
-      <button id="startContinue" class="primary" type="button" hidden>Continue</button>
+      <button id="startPlay" class="primary" type="button" data-start="true">Cast Off</button>
+      <button id="startContinue" class="primary" type="button" data-start="true" hidden>Continue</button>
       <button id="startNew" class="ghost" type="button" hidden>New Game</button>
     </div>
     <ol class="how">
@@ -308,7 +359,7 @@
       <li><b>Bite.</b> Watch the bobber. When it plunges, reel the fish in.</li>
       <li><b>Reel.</b> Hold to pull, release to give line. Stay in the green.</li>
     </ol>
-    <p class="fine">Rare fish, lucky swim-ups, the secret rod, and the Loch Lochy Monster all ask a short maths question before they come aboard. A wrong answer snaps the line.</p>
+    <p class="fine">Every fish has a gleaming shiny variant worth 3× — and a legendary 1-in-2,000 shiny Loch Lochy Monster awaits in the depths. Rare, shiny, lucky swim-up, secret rod, and monster catches ask a short maths question before they come aboard.</p>
   </div>
 </div>
 
@@ -346,13 +397,13 @@
 
 <div id="victory" class="victory" hidden>
   <div class="victory-card">
-    <p class="kicker">Objective complete</p>
+    <p class="kicker" id="vicKicker">Objective complete</p>
     <canvas id="vicFish" width="800" height="300"></canvas>
     <h2 id="vicTitle">The Loch Lochy Monster</h2>
     <p class="byline" id="vicBy">Depths of Loch Lochy — Created by Liam</p>
     <p id="vicSize"></p>
     <div class="mini-stats" id="vicStats" style="text-align:left;margin:12px auto;max-width:420px"></div>
-    <button id="vicKeep" class="primary" type="button">Keep Playing (Hunt all 150 Fish &amp; the Ying Yang Rod!)</button>
+    <button id="vicKeep" class="primary" type="button">Keep Playing (Hunt all 150 Fish, Shinies &amp; the Ying Yang Rod!)</button>
   </div>
 </div>
 
@@ -369,8 +420,11 @@
       <select id="dexStatus" aria-label="Caught filter">
         <option value="all">All</option>
         <option value="caught">Caught</option>
+        <option value="shiny">Shiny caught &#10024;</option>
+        <option value="missing-shiny">No shiny yet</option>
         <option value="uncaught">Not yet</option>
       </select>
+      <button id="dexShinyToggle" class="ghost dex-shiny-toggle" type="button" aria-pressed="false">&#10024; View Shinies</button>
     </div>
     <p class="fine" id="dexShowing"></p>
     <div class="dex-grid" id="dexGrid"></div>
@@ -401,9 +455,12 @@
       <button type="button" data-act="cash1m">+£1,000,000</button>
       <button type="button" data-act="zones">Unlock All 12 Zones</button>
       <button type="button" data-act="dex">Complete Fishdex</button>
+      <button type="button" data-act="dex-shiny">Unlock All Shinies</button>
       <button type="button" data-act="force-swim">Force Lucky Swim-Up Fish</button>
+      <button type="button" data-act="force-shiny">Force Next Shiny Fish</button>
       <button type="button" data-act="force-rod">Force Secret Ying Yang Rod (0.1% Drop)</button>
       <button type="button" data-act="force-boss">Force Loch Lochy Monster Boss Encounter</button>
+      <button type="button" data-act="force-shiny-boss">Force Shiny Loch Lochy Monster (1/2000)</button>
       <button type="button" data-act="reset">Reset to Normal Save</button>
     </div>
     <div id="devRods" class="dev-grid"></div>
@@ -444,6 +501,25 @@ function prefersReduced() {
 const PAY = [0, 18, 42, 95, 210, 480, 1050, 2300, 5200, 11500, 25000, 54000, 115000];
 const RARITY_MULT = { common: 1, uncommon: 1.8, rare: 3.6, epic: 7, legendary: 14, mythic: 22 };
 const RARITY_W = { common: 10, uncommon: 4.2, rare: 1.35, epic: 0.42, legendary: 0.12, mythic: 0.05 };
+const SHINY_BASE_RATE = 1 / 128;
+const BOSS_SHINY_RATE = 1 / 2000;
+const SHINY_VALUE_MULT = 3;
+const BOSS_SHINY_VALUE_MULT = 5;
+
+function shinyChance(fish, rod, luckMul) {
+  const mul = luckMul || 1;
+  if (fish && fish.boss) {
+    const rodBoost = rod && rod.id === "yingyang" ? 1.25 : 1;
+    return clamp(BOSS_SHINY_RATE * rodBoost * mul, 0, 0.01);
+  }
+  const rodBoost = 1 + ((rod && rod.luck) || 0) * 3;
+  return clamp(SHINY_BASE_RATE * rodBoost * mul, 0, 0.25);
+}
+
+function rollShiny(fish, rod, luckMul, rng) {
+  const r = typeof rng === "function" ? rng() : Math.random();
+  return r < shinyChance(fish, rod, luckMul);
+}
 
 const ZONES = [
   { id: 1, name: "Shallow Reed Bank", cost: 0, min: 8, max: 26, depth: [0.8, 3.2], sky: ["#f6d7a8", "#f3e7d2", "#c9ddd4"], hill: ["#9bb08a", "#6d8660", "#3e5844"], water: ["#8fd0b8", "#2f7c78", "#123e44"], bed: "#6a8a58", weather: "reeds" },
@@ -667,7 +743,7 @@ function rodById(id) { return RODS.find((r) => r.id === id) || RODS[0]; }
 function zoneById(id) { return ZONES[(id || 1) - 1] || ZONES[0]; }
 function bossFish() { return FISH[FISH.length - 1]; }
 
-function paletteOf(fish) {
+function paletteOf(fish, shiny) {
   const looks = {
     gold: ["#8a6410", "#e2b340", "#fff1c4", "#a87818", "#6a4a08"],
     albino: ["#cfc8be", "#f4efe6", "#ffffff", "#e7c8c8", "#d09090"],
@@ -682,6 +758,38 @@ function paletteOf(fish) {
     sunset: ["#6a2048", "#e06848", "#ffd0a8", "#a03040", "#4a1028"],
     serpent: ["#1c2818", "#4d6240", "#e6d7b4", "#2c3824", "#1a140c"]
   };
+  const shinyLooks = {
+    gold: ["#6e2248", "#f4a4c2", "#fff5ea", "#d05a84", "#ffe48c"],
+    albino: ["#221c3c", "#625298", "#efe8ff", "#8472c8", "#fae082"],
+    ink: ["#342406", "#dfa834", "#fff6cc", "#9a6b14", "#7cf2ff"],
+    ice: ["#1c225a", "#7268e6", "#dcfff9", "#3abcc8", "#a4ffe8"],
+    crimson: ["#5c2206", "#f49c24", "#fff3be", "#cf5810", "#fff088"],
+    silver: ["#122c5c", "#489af0", "#e8f8ff", "#2868bc", "#a8f2ff"],
+    ghost: ["#3a1c60", "#be86f5", "#f9ebff", "#884ad0", "#ffe89c"],
+    emerald: ["#381258", "#a844e0", "#f6dcff", "#6e24a0", "#fad86a"],
+    copper: ["#0a4c46", "#38c0b0", "#defff9", "#187c74", "#f6de7e"],
+    abyss: ["#063240", "#1ec0d4", "#d8ffff", "#0e7690", "#ffe87c"],
+    sunset: ["#141e5c", "#4c68e0", "#ffdaf2", "#2c3ea8", "#ffe48c"],
+    serpent: ["#6d4806", "#f4c84a", "#fff9de", "#c98714", "#fff2a6"]
+  };
+  if (shiny) {
+    if (fish.look && shinyLooks[fish.look]) {
+      const c = shinyLooks[fish.look];
+      return { back: c[0], body: c[1], belly: c[2], fin: c[3], mark: c[4], eye: fish.boss ? "#0d3548" : "#161028", shiny: true };
+    }
+    const h = fish.hue || 40;
+    const sh = (h + 148 + ((fish.id * 41) % 64)) % 360;
+    const accent = (sh + 34) % 360;
+    return {
+      back: "hsl(" + sh + ",68%,24%)",
+      body: "hsl(" + sh + ",78%,52%)",
+      belly: "hsl(" + accent + ",82%,88%)",
+      fin: "hsl(" + ((sh + 22) % 360) + ",74%,38%)",
+      mark: "hsl(" + ((sh + 48) % 360) + ",85%,76%)",
+      eye: "#161028",
+      shiny: true
+    };
+  }
   if (fish.look && looks[fish.look]) {
     const c = looks[fish.look];
     return { back: c[0], body: c[1], belly: c[2], fin: c[3], mark: c[4], eye: "#1a1208" };
@@ -697,13 +805,14 @@ function paletteOf(fish) {
   };
 }
 
-function fishValue(fish, cm, rod, swim) {
-  if (fish.boss) return Math.round(PAY[12] * 40 * rod.value);
+function fishValue(fish, cm, rod, swim, shiny) {
+  if (fish.boss) return Math.round(PAY[12] * 40 * rod.value * (shiny ? BOSS_SHINY_VALUE_MULT : 1));
   const z = zoneById(fish.zone);
   const mid = (z.min + z.max) / 2;
   const sizeNorm = clamp(cm / mid, 0.55, 1.85);
   let v = PAY[fish.zone] * (0.62 + 0.38 * sizeNorm) * RARITY_MULT[fish.rarity] * rod.value;
   if (swim) v *= 1.65;
+  if (shiny) v *= SHINY_VALUE_MULT;
   return Math.max(2, Math.round(v));
 }
 
@@ -867,7 +976,7 @@ function freshState() {
     dex: {},
     mute: false,
     monsterCaught: false,
-    stats: { casts: 0, catches: 0, escapes: 0, swimUps: 0, earned: 0, play: 0, bestName: "", bestCm: 0, monsters: 0 },
+    stats: { casts: 0, catches: 0, escapes: 0, swimUps: 0, shinies: 0, shinyMonsters: 0, earned: 0, play: 0, bestName: "", bestCm: 0, monsters: 0 },
     dev: { superReel: false, skipMaths: false, luck10: false, force: null }
   };
 }
@@ -929,6 +1038,8 @@ function resetRuntime() {
   rt.boatClicks = [];
   rt.drag = null;
   rt.reduce = false;
+  rt.dexGlobalShiny = false;
+  rt.dexCardShiny = {};
 }
 
 const audio = {
@@ -990,6 +1101,9 @@ const audio = {
   wrong() { this.tone(160, 0.24, "sawtooth", 0.05, 70); },
   fanfare() {
     [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => this.tone(f, 0.18, "triangle", 0.07), i * 110));
+  },
+  shiny() {
+    [784, 988, 1175, 1568, 1976].forEach((f, i) => setTimeout(() => this.tone(f, 0.22, "triangle", 0.08), i * 75));
   },
   roar() { this.tone(78, 0.7, "sawtooth", 0.07, 42); this.noise(0.45, 0.08, 220); },
   heartbeat() { this.tone(55, 0.09, "sine", 0.1, 36); }
@@ -1402,13 +1516,13 @@ function drawAngler(ctx, fish, L, pal, sil) {
   }
 }
 
-function drawLeviathan(ctx, fish, L, pal, sil) {
+function drawLeviathan(ctx, fish, L, pal, sil, shiny) {
   const t = rt.time || 0;
   const boss = !!fish.boss;
-  const body = boss ? "#3e5236" : pal.body;
-  const back = boss ? "#243222" : pal.back;
-  const belly = boss ? "#e4d3ae" : pal.belly;
-  const fin = boss ? "#2a3824" : pal.fin;
+  const body = boss && !shiny ? "#3e5236" : pal.body;
+  const back = boss && !shiny ? "#243222" : pal.back;
+  const belly = boss && !shiny ? "#e4d3ae" : pal.belly;
+  const fin = boss && !shiny ? "#2a3824" : pal.fin;
   const wag = Math.sin(t * 1.6 + (fish.id || 0)) * 0.12;
   ctx.save();
   ctx.translate(-L * 0.22, L * 0.02);
@@ -1434,8 +1548,8 @@ function drawLeviathan(ctx, fish, L, pal, sil) {
     ctx.ellipse(-L * 0.02, L * 0.02, L * 0.28, L * 0.11, -0.08, 0, 7);
     ctx.clip();
     const rng = mulberry32((fish.id || 1) * 17);
-    ctx.fillStyle = boss ? "rgba(18,28,16,0.45)" : pal.mark;
-    ctx.globalAlpha = 0.55;
+    ctx.fillStyle = boss && !shiny ? "rgba(18,28,16,0.45)" : pal.mark;
+    ctx.globalAlpha = shiny ? 0.72 : 0.55;
     for (let i = 0; i < 8; i++) {
       ctx.beginPath();
       ctx.ellipse(-L * 0.18 + rng() * L * 0.36, (rng() - 0.4) * L * 0.12, L * 0.04, L * 0.025, rng(), 0, 7);
@@ -1457,6 +1571,19 @@ function drawLeviathan(ctx, fish, L, pal, sil) {
   flipper(L * 0.1, L * 0.1, 0.55, L * 0.22);
   flipper(-L * 0.1, L * 0.11, 0.8, L * 0.18);
   flipper(L * 0.02, -L * 0.06, -0.4, L * 0.14);
+  if (boss && shiny && !sil) {
+    ctx.fillStyle = "#fff3b0";
+    for (let i = 0; i < 5; i++) {
+      const rx = -L * 0.16 + i * L * 0.065;
+      const ry = -L * 0.095 + Math.abs(i - 2) * L * 0.01;
+      ctx.beginPath();
+      ctx.moveTo(rx - L * 0.018, ry + L * 0.02);
+      ctx.lineTo(rx, ry - L * 0.032);
+      ctx.lineTo(rx + L * 0.018, ry + L * 0.02);
+      ctx.closePath();
+      ctx.fill();
+    }
+  }
   ctx.strokeStyle = sil ? pal.body : body;
   ctx.lineWidth = L * 0.055;
   ctx.lineCap = "round";
@@ -1470,23 +1597,69 @@ function drawLeviathan(ctx, fish, L, pal, sil) {
   ctx.ellipse(hx, hy, L * 0.07, L * 0.035, -0.3, 0, 7);
   ctx.fill();
   if (boss) {
-    ctx.fillStyle = "#1c1810";
+    ctx.fillStyle = shiny ? "#4c3208" : "#1c1810";
     ctx.beginPath();
     ctx.ellipse(hx + L * 0.03, hy + L * 0.012, L * 0.035, L * 0.012, 0.2, 0, 7);
     ctx.fill();
   }
-  drawEye(ctx, hx + L * 0.01, hy - L * 0.01, Math.max(2.4, L * 0.018), boss ? { eye: "#5a3a08" } : pal);
+  drawEye(ctx, hx + L * 0.01, hy - L * 0.01, Math.max(2.4, L * 0.018), boss ? { eye: shiny ? "#0d4a68" : "#5a3a08" } : pal);
   if (boss) {
-    ctx.fillStyle = "#f2c14a";
+    ctx.fillStyle = shiny ? "#b8fbff" : "#f2c14a";
     ctx.beginPath();
     ctx.arc(hx + L * 0.012, hy - L * 0.012, Math.max(1.5, L * 0.008), 0, 7);
     ctx.fill();
   }
-  ctx.strokeStyle = "rgba(0,0,0,0.25)";
-  ctx.lineWidth = 1;
+  ctx.strokeStyle = shiny && !sil ? "rgba(255,244,185,0.55)" : "rgba(0,0,0,0.25)";
+  ctx.lineWidth = shiny && !sil ? 1.5 : 1;
   ctx.beginPath();
   ctx.ellipse(-L * 0.02, L * 0.02, L * 0.28, L * 0.11, -0.08, 0, 7);
   ctx.stroke();
+}
+
+function drawSparkleStar(ctx, x, y, r, color, alpha) {
+  if (alpha <= 0.03 || r <= 0.5) return;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(0, -r);
+  ctx.quadraticCurveTo(r * 0.18, -r * 0.18, r, 0);
+  ctx.quadraticCurveTo(r * 0.18, r * 0.18, 0, r);
+  ctx.quadraticCurveTo(-r * 0.18, r * 0.18, -r, 0);
+  ctx.quadraticCurveTo(-r * 0.18, -r * 0.18, 0, -r);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawShinyEffects(ctx, fish, L, time) {
+  const rng = mulberry32((fish.id || 1) * 7919 + 31);
+  const count = fish.boss ? 9 : 6;
+  ctx.save();
+  ctx.globalCompositeOperation = "lighter";
+  if (!rt.reduce) {
+    const sweep = ((time * 0.7 + (fish.id || 1) * 0.23) % 1.8) - 0.9;
+    const gx = sweep * L * 0.55;
+    const sheen = ctx.createLinearGradient(gx - L * 0.14, -L * 0.2, gx + L * 0.14, L * 0.2);
+    sheen.addColorStop(0, "rgba(255,248,204,0)");
+    sheen.addColorStop(0.5, fish.boss ? "rgba(255,245,190,0.28)" : "rgba(255,250,215,0.2)");
+    sheen.addColorStop(1, "rgba(255,248,204,0)");
+    ctx.fillStyle = sheen;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, L * 0.42, L * 0.2, 0, 0, 7);
+    ctx.fill();
+  }
+  for (let i = 0; i < count; i++) {
+    const sx = (rng() - 0.48) * L * 0.92;
+    const sy = (rng() - 0.5) * L * (fish.boss ? 0.46 : 0.42);
+    const phase = rng() * Math.PI * 2;
+    const pulse = rt.reduce ? 0.78 : (0.25 + 0.75 * Math.pow(Math.abs(Math.sin(time * (2.6 + (i % 3) * 0.55) + phase)), 2));
+    const r = Math.max(2.5, L * (fish.boss ? 0.052 : 0.046) * (0.65 + (i % 3) * 0.22) * (0.7 + pulse * 0.45));
+    const col = i % 3 === 0 ? "#fff9d2" : i % 3 === 1 ? "#ffd76b" : "#c4f8ff";
+    drawSparkleStar(ctx, sx, sy, r, col, 0.2 + pulse * 0.75);
+  }
+  ctx.restore();
 }
 
 function drawFish(ctx, fish, x, y, len, dir, opt) {
@@ -1496,7 +1669,8 @@ function drawFish(ctx, fish, x, y, len, dir, opt) {
   ctx.scale(dir < 0 ? -1 : 1, 1);
   const wob = Math.sin((rt.time || 0) * 3 + (fish.id || 1)) * 0.04;
   ctx.rotate(wob);
-  let pal = paletteOf(fish);
+  const isShiny = !!opt.shiny && !opt.sil;
+  let pal = paletteOf(fish, isShiny);
   if (opt.sil === "water") {
     const c = opt.deep ? "rgba(198,214,206,0.62)" : "rgba(7,18,22,0.58)";
     pal = { back: c, body: c, belly: c, fin: c, mark: c, eye: opt.deep ? "#071014" : "#e7f2f4" };
@@ -1504,10 +1678,25 @@ function drawFish(ctx, fish, x, y, len, dir, opt) {
     pal = { back: "#1a2428", body: "#1a2428", belly: "#1a2428", fin: "#1a2428", mark: "#1a2428", eye: "#f4f7f4" };
   }
   const sil = !!opt.sil;
+  if (isShiny) {
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    const auraR = len * (fish.boss ? 0.56 : 0.48);
+    const aura = ctx.createRadialGradient(0, 0, len * 0.05, 0, 0, auraR);
+    aura.addColorStop(0, fish.boss ? "rgba(255,228,120,0.34)" : "rgba(255,238,168,0.24)");
+    aura.addColorStop(0.55, fish.boss ? "rgba(160,240,255,0.14)" : "rgba(180,220,255,0.1)");
+    aura.addColorStop(1, "rgba(255,228,120,0)");
+    ctx.fillStyle = aura;
+    ctx.beginPath();
+    ctx.arc(0, 0, auraR, 0, 7);
+    ctx.fill();
+    ctx.restore();
+  }
   if (fish.arch === "eel" || fish.arch === "lamprey") drawEel(ctx, fish, len, pal, sil);
   else if (fish.arch === "angler") drawAngler(ctx, fish, len, pal, sil);
-  else if (fish.arch === "leviathan" || fish.boss) drawLeviathan(ctx, fish, len, pal, sil);
+  else if (fish.arch === "leviathan" || fish.boss) drawLeviathan(ctx, fish, len, pal, sil, isShiny);
   else drawFinned(ctx, fish, len, pal, sil);
+  if (isShiny) drawShinyEffects(ctx, fish, len, rt.time || 0);
   ctx.restore();
 }
 
@@ -2000,6 +2189,7 @@ function drawScene(ctx, W, H) {
   });
   if (rt.pending && rt.pending.type === "fish" && (rt.phase === "waiting" || rt.phase === "bite" || rt.phase === "reeling" || rt.phase === "maths" || rt.phase === "landing" || rt.phase === "escape")) {
     const fish = rt.pending.fish;
+    const fOpt = { shiny: !!rt.pending.shiny };
     const px = fishPixels(rt.pending.cm, W);
     let fx = hookX - px * 0.45;
     let fy = hookY;
@@ -2007,21 +2197,21 @@ function drawScene(ctx, W, H) {
       const u = clamp(rt.waitT / rt.waitMax, 0, 1);
       fx = hookX + (1 - u) * Math.min(280, W * 0.35);
       fy = hookY + Math.sin(t * 3) * 8;
-      drawFish(ctx, fish, fx, fy, px, -1, {});
+      drawFish(ctx, fish, fx, fy, px, -1, fOpt);
     } else if (rt.phase === "landing" && rt.layout) {
       const u = 1 - clamp(rt.landT / 0.7, 0, 1);
       fx = hookX + (rt.layout.bx - hookX) * u;
       fy = hookY + (rt.layout.waterY - 30 - hookY) * u - Math.sin(u * Math.PI) * 50;
-      drawFish(ctx, fish, fx, fy, px, 1, {});
+      drawFish(ctx, fish, fx, fy, px, 1, fOpt);
     } else if (rt.phase === "escape") {
       const u = 1 - rt.escapeT / 0.8;
       fx = hookX + u * 220;
       fy = hookY + u * 40;
       ctx.globalAlpha = 1 - u * 0.7;
-      drawFish(ctx, fish, fx, fy, px, 1, {});
+      drawFish(ctx, fish, fx, fy, px, 1, fOpt);
       ctx.globalAlpha = 1;
     } else {
-      drawFish(ctx, fish, fx, fy, px, 1, {});
+      drawFish(ctx, fish, fx, fy, px, 1, fOpt);
     }
   }
   rt.bubbles.forEach((b) => {
@@ -2078,7 +2268,9 @@ function drawScene(ctx, W, H) {
   }
 }
 
-function drawPortrait(canvas, fish, cm, mode) {
+function drawPortrait(canvas, fish, cm, mode, opt) {
+  opt = opt || {};
+  const shiny = !!opt.shiny && mode !== "dex" && mode !== "rod";
   const ctx = canvas.getContext("2d");
   const w = canvas.width, h = canvas.height;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -2090,12 +2282,29 @@ function drawPortrait(canvas, fish, cm, mode) {
   } else if (mode === "rod") {
     g.addColorStop(0, "#1a1a1a");
     g.addColorStop(1, "#f2f2f2");
+  } else if (shiny) {
+    g.addColorStop(0, fish && fish.boss ? "#3c2a0c" : "#1c3648");
+    g.addColorStop(0.52, fish && fish.boss ? "#1e1a2e" : "#142234");
+    g.addColorStop(1, "#0a1018");
   } else {
     g.addColorStop(0, "#1b6d78");
     g.addColorStop(1, "#082830");
   }
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, w, h);
+  if (shiny) {
+    const rg = ctx.createRadialGradient(w * 0.5, h * 0.52, w * 0.04, w * 0.5, h * 0.52, w * 0.55);
+    rg.addColorStop(0, fish && fish.boss ? "rgba(255,220,104,0.34)" : "rgba(255,232,148,0.24)");
+    rg.addColorStop(0.6, "rgba(148,224,255,0.08)");
+    rg.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = rg;
+    ctx.fillRect(0, 0, w, h);
+    const t = rt.time || 0;
+    const sr = Math.max(4, Math.min(w, h) * 0.075);
+    drawSparkleStar(ctx, w * 0.14, h * 0.22, sr, "#ffe994", 0.72 + Math.sin(t * 3) * 0.2);
+    drawSparkleStar(ctx, w * 0.86, h * 0.26, sr * 0.85, "#c6f7ff", 0.65 + Math.cos(t * 2.5) * 0.2);
+    drawSparkleStar(ctx, w * 0.82, h * 0.78, sr * 0.7, "#ffd972", 0.6 + Math.sin(t * 3.4 + 1) * 0.2);
+  }
   if (mode === "rod") {
     drawRod(ctx, "yingyang", 40, h * 0.72, w - 40, h * 0.28, rt.time || 0);
     return;
@@ -2104,7 +2313,7 @@ function drawPortrait(canvas, fish, cm, mode) {
   const aspect = tall[fish.arch] || 0.65;
   let px = Math.min(w * 0.88, (h * 0.84) / aspect);
   if (mode !== "dex" && cm) px *= clamp(0.72 + Math.sqrt(cm) / 80, 0.78, 1);
-  drawFish(ctx, fish, w * 0.5, h * 0.56, px, -1, mode === "dex" ? { sil: "dex" } : {});
+  drawFish(ctx, fish, w * 0.5, h * 0.56, px, -1, mode === "dex" ? { sil: "dex" } : { shiny: shiny });
 }
 
 let ui = {};
@@ -2118,19 +2327,19 @@ function cacheDom() {
     money: $("money"), rodName: $("rodName"), zoneName: $("zoneName"), objective: $("objective"),
     muteBtn: $("muteBtn"), panelToggle: $("panelToggle"),
     rodList: $("rodList"), zoneList: $("zoneList"),
-    dexCount: $("dexCount"), dexCountBig: $("dexCountBig"), dexBar: $("dexBar"), dexOpen: $("dexOpen"),
+    dexCount: $("dexCount"), dexCountBig: $("dexCountBig"), shinyCountBig: $("shinyCountBig"), dexBar: $("dexBar"), dexOpen: $("dexOpen"),
     statsBox: $("statsBox"), btnSave: $("btnSave"), btnReset: $("btnReset"),
     hint: $("hint"), castBar: $("castBar"), castMark: $("castMark"), castLabel: $("castLabel"),
     reel: $("reel"), reelName: $("reelName"), reelLine: $("reelLine"), sweet: $("sweet"), marker: $("marker"), prog: $("prog"),
     banner: $("banner"), bannerMain: $("bannerMain"), bannerSub: $("bannerSub"), toast: $("toast"),
     start: $("start"), startPlay: $("startPlay"), startContinue: $("startContinue"), startNew: $("startNew"), startMeta: $("startMeta"),
-    card: $("card"), cardKicker: $("cardKicker"), cardFish: $("cardFish"), cardName: $("cardName"),
+    card: $("card"), cardInner: $("card").querySelector(".card"), cardKicker: $("cardKicker"), cardFish: $("cardFish"), cardName: $("cardName"),
     cardBadges: $("cardBadges"), cardZone: $("cardZone"), cardRarity: $("cardRarity"), cardLen: $("cardLen"),
     cardWt: $("cardWt"), cardVal: $("cardVal"), cardFlavor: $("cardFlavor"), cardOk: $("cardOk"),
     maths: $("maths"), mathsCard: $("mathsCard"), mathsKicker: $("mathsKicker"), timerFill: $("timerFill"),
     mathsQ: $("mathsQ"), mathsForm: $("mathsForm"), mathsInput: $("mathsInput"), mathsChoices: $("mathsChoices"), mathsFeedback: $("mathsFeedback"),
-    victory: $("victory"), vicFish: $("vicFish"), vicTitle: $("vicTitle"), vicBy: $("vicBy"), vicSize: $("vicSize"), vicStats: $("vicStats"), vicKeep: $("vicKeep"),
-    dex: $("dex"), dexSearch: $("dexSearch"), dexZone: $("dexZone"), dexRarity: $("dexRarity"), dexStatus: $("dexStatus"), dexGrid: $("dexGrid"), dexClose: $("dexClose"), dexShowing: $("dexShowing"),
+    victory: $("victory"), vicKicker: $("vicKicker"), vicFish: $("vicFish"), vicTitle: $("vicTitle"), vicBy: $("vicBy"), vicSize: $("vicSize"), vicStats: $("vicStats"), vicKeep: $("vicKeep"),
+    dex: $("dex"), dexSearch: $("dexSearch"), dexZone: $("dexZone"), dexRarity: $("dexRarity"), dexStatus: $("dexStatus"), dexShinyToggle: $("dexShinyToggle"), dexGrid: $("dexGrid"), dexClose: $("dexClose"), dexShowing: $("dexShowing"),
     confirm: $("confirm"), confirmText: $("confirmText"), confirmYes: $("confirmYes"), confirmNo: $("confirmNo"),
     live: $("live"), gate: $("gate"), gateInput: $("gateInput"),
     dev: $("dev"), devDrag: $("devDrag"), devClose: $("devClose"), devRods: $("devRods"),
@@ -2141,6 +2350,11 @@ function cacheDom() {
 function dexCaughtCount() {
   let n = 0;
   FISH.forEach((f) => { if (state.dex[f.id] && state.dex[f.id].count > 0) n++; });
+  return n;
+}
+function dexShinyCount() {
+  let n = 0;
+  FISH.forEach((f) => { if (state.dex[f.id] && state.dex[f.id].shinyCount > 0) n++; });
   return n;
 }
 function inFight() {
@@ -2189,7 +2403,15 @@ function load() {
     if (d.dex && typeof d.dex === "object") {
       FISH.forEach((f) => {
         const e = d.dex[f.id] || d.dex[String(f.id)];
-        if (e && e.count > 0) state.dex[f.id] = { count: e.count | 0, best: +e.best || 0, value: +e.value || 0 };
+        if (e && e.count > 0) {
+          state.dex[f.id] = {
+            count: e.count | 0,
+            best: +e.best || 0,
+            value: +e.value || 0,
+            shinyCount: e.shinyCount ? (e.shinyCount | 0) : 0,
+            shinyBest: +e.shinyBest || 0
+          };
+        }
       });
     }
     return true;
@@ -2228,21 +2450,25 @@ function refresh() {
   ui.muteBtn.textContent = state.mute ? "Muted" : "Sound on";
   ui.muteBtn.setAttribute("aria-pressed", state.mute ? "true" : "false");
   const caught = dexCaughtCount();
+  const shinyCaught = dexShinyCount();
   ui.dexCount.textContent = String(caught);
   ui.dexCountBig.textContent = String(caught);
+  if (ui.shinyCountBig) ui.shinyCountBig.textContent = String(shinyCaught);
   ui.dexBar.style.width = (caught / 150 * 100) + "%";
   const best = state.stats.bestCm ? state.stats.bestName + " · " + formatLength(state.stats.bestCm) : "—";
   ui.statsBox.innerHTML = "";
   const bits = [
-    ["Casts", state.stats.casts],
-    ["Landed", state.stats.catches],
-    ["Earned", formatMoney(state.stats.earned || 0)],
-    ["Best", best],
-    ["Swim-ups", state.stats.swimUps || 0],
-    ["Time", formatTime(state.stats.play)]
+    ["Casts", state.stats.casts, "casts"],
+    ["Landed", state.stats.catches, "catches"],
+    ["Earned", formatMoney(state.stats.earned || 0), "earned"],
+    ["Best", best, "best"],
+    ["Swim-ups", state.stats.swimUps || 0, "swim"],
+    ["Shinies", state.stats.shinies || 0, "shinies"],
+    ["Time", formatTime(state.stats.play), "time"]
   ];
   bits.forEach((pair) => {
     const el = document.createElement("div");
+    el.dataset.stat = pair[2];
     el.textContent = pair[0] + " ";
     const b = document.createElement("b");
     b.textContent = String(pair[1]);
@@ -2426,13 +2652,15 @@ function pickSwimFish(zone, rod) {
   }
   return pickZoneFish(z, rod, true);
 }
-function makeFishCatch(fish, swimFrom) {
+function makeFishCatch(fish, swimFrom, rod, luckMul, forceShiny) {
   const cm = rollLength(fish, rt.power || 0.5);
+  const shiny = forceShiny === true ? true : forceShiny === false ? false : rollShiny(fish, rod, luckMul);
   return {
     type: "fish",
     fish: fish,
     swimFrom: swimFrom,
     lucky: swimFrom != null,
+    shiny: shiny,
     cm: cm,
     kg: estimateWeight(cm, fish.arch, fish.boss)
   };
@@ -2442,21 +2670,23 @@ function rollCatch() {
   const zone = state.zone;
   const luckMul = state.dev.luck10 ? 10 : 1;
   if (state.dev.force === "yingyang") { state.dev.force = null; return { type: "rod" }; }
-  if (state.dev.force === "monster") { state.dev.force = null; return makeFishCatch(bossFish(), null); }
+  if (state.dev.force === "monster") { state.dev.force = null; return makeFishCatch(bossFish(), null, rod, luckMul); }
+  if (state.dev.force === "shiny-monster") { state.dev.force = null; return makeFishCatch(bossFish(), null, rod, luckMul, true); }
+  if (state.dev.force === "shiny") { state.dev.force = null; return makeFishCatch(pickZoneFish(zone, rod, true), null, rod, luckMul, true); }
   if (state.dev.force === "swim") {
     state.dev.force = null;
     const fish = zone < 12 ? pickSwimFish(zone, rod) : pickZoneFish(12, rod, true);
-    return makeFishCatch(fish, fish.zone);
+    return makeFishCatch(fish, fish.zone, rod, luckMul);
   }
   if (Math.random() < Math.min(0.02, 0.001 * luckMul)) return { type: "rod" };
   if (zone < 12 && Math.random() < Math.min(0.85, rod.luck * luckMul)) {
     const fish = pickSwimFish(zone, rod);
-    return makeFishCatch(fish, fish.zone);
+    return makeFishCatch(fish, fish.zone, rod, luckMul);
   }
   if (zone === 12 && Math.random() < Math.min(0.75, (0.02 + rod.monster) * luckMul)) {
-    return makeFishCatch(bossFish(), null);
+    return makeFishCatch(bossFish(), null, rod, luckMul);
   }
-  return makeFishCatch(pickZoneFish(zone, rod, true), null);
+  return makeFishCatch(pickZoneFish(zone, rod, true), null, rod, luckMul);
 }
 
 function canFish() {
@@ -2503,12 +2733,27 @@ function beginBite() {
     rt.sub = "A one-in-a-thousand bite";
     rt.flash = 0.85;
     audio.fanfare();
+  } else if (p.fish.boss && p.shiny) {
+    rt.banner = "✨ SHINY MONSTER!";
+    rt.sub = p.lucky ? "LUCKY SWIM-UP! — CELESTIAL LOCH LOCHY MONSTER (1 IN 2,000)" : "CELESTIAL LOCH LOCHY MONSTER · 1 IN 2,000!";
+    rt.shake = 18;
+    rt.lightning = 1;
+    rt.flash = 0.9;
+    audio.roar();
+    audio.shiny();
+    if (rt.bobX) burst(rt.bobX, rt.bobY, 28, { color: "#ffe88c", speed: 120, up: 55, life: 0.85, r: 2.8 });
   } else if (p.fish.boss) {
     rt.banner = "BITE!";
     rt.sub = p.lucky ? "LUCKY SWIM-UP! (From Zone " + p.fish.zone + ") — THE LOCH LOCHY MONSTER" : "THE LOCH LOCHY MONSTER";
     rt.shake = 16;
     rt.lightning = 1;
     audio.roar();
+  } else if (p.shiny) {
+    rt.banner = "✨ SHINY BITE!";
+    rt.sub = p.lucky ? "SHINY LUCKY SWIM-UP! (From Zone " + p.fish.zone + ")" : "A gleaming shiny variant!";
+    rt.flash = 0.65;
+    audio.shiny();
+    if (rt.bobX) burst(rt.bobX, rt.bobY, 22, { color: "#ffe88c", speed: 95, up: 45, life: 0.7, r: 2.4 });
   } else if (p.lucky) {
     rt.banner = "BITE!";
     rt.sub = "LUCKY SWIM-UP! (From Zone " + p.fish.zone + ")";
@@ -2516,7 +2761,7 @@ function beginBite() {
     rt.banner = "BITE!";
     rt.sub = "";
   }
-  rt.bannerT = 1.6;
+  rt.bannerT = p.shiny ? 2.1 : 1.6;
   say(rt.banner + " " + (rt.sub || ""));
 }
 function beginReel() {
@@ -2577,15 +2822,16 @@ function updateReel(dt) {
 }
 function mathsKind(p) {
   if (!p) return null;
-  if (p.type === "rod") return { kind: "yingyang", tier: 2 };
-  if (p.fish.boss) return { kind: "boss", tier: 2 };
+  if (p.type === "rod") return { kind: "yingyang", tier: 2, shiny: false };
+  if (p.fish.boss) return { kind: "boss", tier: 2, shiny: !!p.shiny };
   if (p.lucky) {
     const map = { common: 0, uncommon: 0, rare: 0, epic: 1, legendary: 2, mythic: 2 };
-    return { kind: "swim", tier: map[p.fish.rarity] || 0 };
+    return { kind: "swim", tier: map[p.fish.rarity] || 0, shiny: !!p.shiny };
   }
-  if (p.fish.rarity === "rare") return { kind: "rare", tier: 0 };
-  if (p.fish.rarity === "epic") return { kind: "rare", tier: 1 };
-  if (p.fish.rarity === "legendary" || p.fish.rarity === "mythic") return { kind: "rare", tier: 2 };
+  if (p.fish.rarity === "rare") return { kind: "rare", tier: 0, shiny: !!p.shiny };
+  if (p.fish.rarity === "epic") return { kind: "rare", tier: 1, shiny: !!p.shiny };
+  if (p.fish.rarity === "legendary" || p.fish.rarity === "mythic") return { kind: "rare", tier: 2, shiny: !!p.shiny };
+  if (p.shiny) return { kind: "shiny", tier: 0, shiny: true };
   return null;
 }
 function onLanded() {
@@ -2595,7 +2841,7 @@ function onLanded() {
 }
 function openMaths(need) {
   rt.phase = "maths";
-  rt.maths = { kind: need.kind, tier: need.tier, step: 1, time: 23, q: makeQuestion(need.kind === "boss" ? 0 : need.tier), usedSecond: false, note: "", lock: 0 };
+  rt.maths = { kind: need.kind, tier: need.tier, shiny: !!need.shiny, step: 1, time: 23, q: makeQuestion(need.kind === "boss" ? 0 : need.tier), usedSecond: false, note: "", lock: 0 };
   ui.maths.hidden = false;
   showMathsQuestion();
   rt.heartAcc = 0;
@@ -2605,10 +2851,11 @@ function openMaths(need) {
 function kickerText() {
   const m = rt.maths;
   if (!m) return "";
-  if (m.kind === "boss") return "Haul the monster · Question " + m.step + " of 3";
+  if (m.kind === "boss") return (m.shiny ? "✨ Haul the SHINY monster · Question " : "Haul the monster · Question ") + m.step + " of 3";
   if (m.kind === "yingyang") return m.usedSecond ? "Second chance — don't lose the rod" : "Secret rod — one careful answer";
-  if (m.kind === "swim") return "Lucky swim-up — land it clean";
-  return "Rare catch — the line is straining";
+  if (m.kind === "swim") return m.shiny ? "✨ Shiny lucky swim-up — land it clean" : "Lucky swim-up — land it clean";
+  if (m.kind === "shiny") return "✨ Shiny catch — steady hands";
+  return m.shiny ? "✨ Shiny rare catch — the line is straining" : "Rare catch — the line is straining";
 }
 function showMathsQuestion() {
   const m = rt.maths;
@@ -2681,11 +2928,15 @@ function beginLanding() {
   rt.phase = "landing";
   rt.landT = 0.7;
   audio.fanfare();
+  if (rt.payload && rt.payload.shiny) audio.shiny();
   if (rt.bobX) burst(rt.bobX, rt.bobY, 22, { color: "rgba(255,255,255,0.9)", speed: 90, up: 50 });
+  if (rt.payload && rt.payload.shiny && rt.bobX) {
+    burst(rt.bobX, rt.bobY, 24, { color: "#ffe788", speed: 105, up: 65, life: 0.85, r: 2.6 });
+  }
   if (rt.payload && rt.payload.boss) {
     audio.roar();
     rt.shake = 16;
-    burst(rt.W * 0.5, rt.H * 0.45, 30, { color: "#f0d48a", speed: 120, g: 40, life: 0.9 });
+    burst(rt.W * 0.5, rt.H * 0.45, rt.payload.shiny ? 48 : 30, { color: rt.payload.shiny ? "#fff0a8" : "#f0d48a", speed: 120, g: 40, life: 0.9 });
   }
   save();
   refresh();
@@ -2707,27 +2958,46 @@ function grantCatch(p) {
   }
   const fish = p.fish;
   const swim = p.lucky;
-  const value = fishValue(fish, p.cm, rod, swim);
+  const shiny = !!p.shiny;
+  const value = fishValue(fish, p.cm, rod, swim, shiny);
   state.money += value;
   state.stats.earned += value;
   state.stats.catches++;
   const prev = state.dex[fish.id];
   const isNew = !prev;
+  const isNewShiny = shiny && !(prev && prev.shinyCount > 0);
   state.dex[fish.id] = {
     count: (prev ? prev.count : 0) + 1,
     best: Math.max(prev ? prev.best : 0, p.cm),
-    value: Math.max(prev ? prev.value : 0, value)
+    value: Math.max(prev ? prev.value : 0, value),
+    shinyCount: (prev ? prev.shinyCount || 0 : 0) + (shiny ? 1 : 0),
+    shinyBest: Math.max(prev ? prev.shinyBest || 0 : 0, shiny ? p.cm : 0)
   };
   if (p.cm > (state.stats.bestCm || 0)) {
     state.stats.bestCm = p.cm;
-    state.stats.bestName = fish.name;
+    state.stats.bestName = shiny ? "✨ " + fish.name : fish.name;
   }
   if (swim) state.stats.swimUps++;
+  if (shiny) state.stats.shinies = (state.stats.shinies || 0) + 1;
   if (fish.boss) {
     state.monsterCaught = true;
     state.stats.monsters = (state.stats.monsters || 0) + 1;
+    if (shiny) state.stats.shinyMonsters = (state.stats.shinyMonsters || 0) + 1;
   }
-  return { type: "fish", fish: fish, cm: p.cm, kg: p.kg, value: value, isNew: isNew, lucky: swim, boss: !!fish.boss, count: state.dex[fish.id].count };
+  return {
+    type: "fish",
+    fish: fish,
+    cm: p.cm,
+    kg: p.kg,
+    value: value,
+    isNew: isNew,
+    isNewShiny: isNewShiny,
+    shiny: shiny,
+    shinyCount: state.dex[fish.id].shinyCount,
+    lucky: swim,
+    boss: !!fish.boss,
+    count: state.dex[fish.id].count
+  };
 }
 function finishPresentation() {
   rt.phase = "card";
@@ -2737,6 +3007,8 @@ function finishPresentation() {
 }
 function openCard(p) {
   ui.card.hidden = false;
+  const isShiny = !!(p && p.shiny);
+  if (ui.cardInner) ui.cardInner.classList.toggle("shiny", isShiny);
   if (!p || p.type === "rod") {
     ui.cardKicker.textContent = p && p.already ? "The loch pays tribute" : "Secret tackle secured";
     ui.cardName.textContent = "Ying Yang Rod";
@@ -2756,9 +3028,22 @@ function openCard(p) {
     return;
   }
   const fish = p.fish;
-  ui.cardKicker.textContent = p.isNew ? "New Fishdex entry" : "Caught ×" + p.count;
-  ui.cardName.textContent = fish.name;
+  if (isShiny) {
+    ui.cardKicker.textContent = p.isNewShiny
+      ? (p.isNew ? "✨ New Fishdex & Shiny entry!" : "✨ New Shiny discovered!")
+      : "✨ Shiny caught ×" + p.shinyCount;
+    ui.cardName.textContent = "✨ Shiny " + fish.name;
+  } else {
+    ui.cardKicker.textContent = p.isNew ? "New Fishdex entry" : "Caught ×" + p.count;
+    ui.cardName.textContent = fish.name;
+  }
   ui.cardBadges.innerHTML = "";
+  if (isShiny) {
+    const sh = document.createElement("span");
+    sh.className = "badge shiny";
+    sh.textContent = "✨ SHINY · " + SHINY_VALUE_MULT + "× VALUE";
+    ui.cardBadges.appendChild(sh);
+  }
   const badge = document.createElement("span");
   badge.className = "badge " + fish.rarity;
   badge.textContent = fish.rarity;
@@ -2770,16 +3055,19 @@ function openCard(p) {
     ui.cardBadges.appendChild(s);
   }
   ui.cardZone.textContent = "Zone " + fish.zone + " · " + zoneById(fish.zone).name;
-  ui.cardRarity.textContent = fish.rarity;
+  ui.cardRarity.textContent = isShiny ? "Shiny " + fish.rarity : fish.rarity;
   ui.cardLen.textContent = formatLength(p.cm);
   ui.cardWt.textContent = formatWeight(p.kg);
   ui.cardVal.textContent = formatMoney(p.value);
-  ui.cardFlavor.textContent = flavorOf(fish);
-  ui.cardOk.textContent = "Grand";
-  drawPortrait(ui.cardFish, fish, p.cm, "full");
+  ui.cardFlavor.textContent = isShiny
+    ? flavorOf(fish) + " Its scales catch the Highland light in rare, shimmering colours."
+    : flavorOf(fish);
+  ui.cardOk.textContent = isShiny ? "Brilliant!" : "Grand";
+  drawPortrait(ui.cardFish, fish, p.cm, "full", { shiny: isShiny });
 }
 function dismissCard() {
   ui.card.hidden = true;
+  if (ui.cardInner) ui.cardInner.classList.remove("shiny");
   rt.phase = "idle";
   rt.targetDepth = 0.14;
   rt.pending = null;
@@ -2788,14 +3076,18 @@ function dismissCard() {
 }
 function openVictory(p) {
   ui.victory.hidden = false;
-  ui.vicTitle.textContent = "The Loch Lochy Monster is yours";
+  const isShiny = !!(p && p.shiny);
+  ui.victory.classList.toggle("shiny", isShiny);
+  if (ui.vicKicker) ui.vicKicker.textContent = isShiny ? "Ultra-rare 1 in 2,000 catch!" : "Objective complete";
+  ui.vicTitle.textContent = isShiny ? "✨ The Shiny Loch Lochy Monster is yours!" : "The Loch Lochy Monster is yours";
   ui.vicBy.textContent = "Depths of Loch Lochy — Created by Liam";
-  ui.vicSize.textContent = formatLength(p.cm) + "  ·  " + formatWeight(p.kg) + "  ·  " + formatMoney(p.value);
+  ui.vicSize.textContent = formatLength(p.cm) + "  ·  " + formatWeight(p.kg) + "  ·  " + formatMoney(p.value) + (isShiny ? "  ·  ✨ SHINY (5×)" : "");
   ui.vicStats.innerHTML = "";
   [
     ["Time played", formatTime(state.stats.play)],
     ["Rods unlocked", state.owned.length + " / 8"],
     ["Fishdex", dexCaughtCount() + " / 150"],
+    ["Shiny Fishdex", dexShinyCount() + " / 150"],
     ["Fish landed", String(state.stats.catches)]
   ].forEach((pair) => {
     const el = document.createElement("div");
@@ -2805,10 +3097,11 @@ function openVictory(p) {
     el.appendChild(b);
     ui.vicStats.appendChild(el);
   });
-  drawPortrait(ui.vicFish, p.fish, p.cm, "full");
+  drawPortrait(ui.vicFish, p.fish, p.cm, "full", { shiny: isShiny });
 }
 function keepPlaying() {
   ui.victory.hidden = true;
+  ui.victory.classList.remove("shiny");
   rt.phase = "idle";
   rt.targetDepth = 0.14;
   rt.pending = null;
@@ -2821,36 +3114,76 @@ function renderDex() {
   const zf = +ui.dexZone.value || 0;
   const rf = ui.dexRarity.value;
   const status = ui.dexStatus.value;
+  if (ui.dexShinyToggle) {
+    ui.dexShinyToggle.setAttribute("aria-pressed", rt.dexGlobalShiny ? "true" : "false");
+    ui.dexShinyToggle.textContent = rt.dexGlobalShiny ? "✨ Viewing Shinies" : "✨ View Shinies";
+  }
   const list = FISH.filter((f) => {
     if (zf && f.zone !== zf) return false;
     if (rf && f.rarity !== rf) return false;
-    const caught = !!(state.dex[f.id] && state.dex[f.id].count);
+    const entry = state.dex[f.id];
+    const caught = !!(entry && entry.count > 0);
+    const hasShiny = !!(entry && entry.shinyCount > 0);
     if (status === "caught" && !caught) return false;
     if (status === "uncaught" && caught) return false;
+    if (status === "shiny" && !hasShiny) return false;
+    if (status === "missing-shiny" && hasShiny) return false;
     if (q) {
       if (!caught || f.name.toLowerCase().indexOf(q) < 0) return false;
     }
     return true;
   });
-  ui.dexShowing.textContent = "Showing " + list.length;
+  ui.dexShowing.textContent = "Showing " + list.length + " · ✨ " + dexShinyCount() + " / 150 shinies";
   ui.dexGrid.innerHTML = "";
   list.forEach((f) => {
     const caught = state.dex[f.id];
+    const hasShiny = !!(caught && caught.shinyCount > 0);
+    const showShiny = hasShiny && (
+      Object.prototype.hasOwnProperty.call(rt.dexCardShiny, f.id)
+        ? !!rt.dexCardShiny[f.id]
+        : (rt.dexGlobalShiny || status === "shiny" || caught.count === caught.shinyCount)
+    );
     const card = document.createElement("div");
-    card.className = "dex-card";
+    card.className = "dex-card" + (hasShiny ? " has-shiny" : "") + (showShiny ? " showing-shiny" : "");
     const canvas = document.createElement("canvas");
     canvas.width = 340; canvas.height = 130;
     card.appendChild(canvas);
-    const nm = document.createElement("div");
-    nm.className = "nm";
-    nm.textContent = caught ? f.name : "???";
+    if (hasShiny) {
+      const head = document.createElement("div");
+      head.className = "dex-card-head";
+      const nm = document.createElement("div");
+      nm.className = "nm";
+      nm.textContent = (showShiny ? "✨ " : "") + f.name;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "shiny-pill-btn";
+      btn.setAttribute("aria-pressed", showShiny ? "true" : "false");
+      btn.setAttribute("aria-label", (showShiny ? "Show normal form for " : "Show shiny form for ") + f.name);
+      btn.textContent = "✨ ×" + caught.shinyCount;
+      btn.addEventListener("click", () => {
+        rt.dexCardShiny[f.id] = !showShiny;
+        renderDex();
+      });
+      head.appendChild(nm);
+      head.appendChild(btn);
+      card.appendChild(head);
+    } else {
+      const nm = document.createElement("div");
+      nm.className = "nm";
+      nm.textContent = caught ? f.name : "???";
+      card.appendChild(nm);
+    }
     const sub = document.createElement("div");
     sub.className = "sub";
-    if (caught) sub.textContent = "Zone " + f.zone + " · " + f.rarity + " · best " + formatLength(caught.best) + " · ×" + caught.count;
-    else sub.textContent = "Zone " + f.zone + " · ???";
-    card.appendChild(nm); card.appendChild(sub);
+    if (caught) {
+      const len = showShiny ? (caught.shinyBest || caught.best) : caught.best;
+      sub.textContent = "Zone " + f.zone + " · " + (showShiny ? "Shiny " : "") + f.rarity + " · best " + formatLength(len) + " · ×" + (showShiny ? caught.shinyCount : caught.count);
+    } else {
+      sub.textContent = "Zone " + f.zone + " · ???";
+    }
+    card.appendChild(sub);
     ui.dexGrid.appendChild(card);
-    if (caught) drawPortrait(canvas, f, caught.best || estCm(f), "full");
+    if (caught) drawPortrait(canvas, f, (showShiny ? caught.shinyBest : caught.best) || caught.best || estCm(f), "full", { shiny: showShiny });
     else drawPortrait(canvas, f, estCm(f), "dex");
   });
 }
@@ -2869,10 +3202,12 @@ function hardReset(toStart) {
   spawnSchool();
   if (toStart) {
     document.body.classList.remove("playing");
+    document.body.dataset.state = "title";
     ui.start.hidden = false;
     refreshStart();
   } else {
     document.body.classList.add("playing");
+    document.body.dataset.state = "playing";
     ui.start.hidden = true;
   }
   refresh();
@@ -2882,10 +3217,22 @@ function renderDev() {
   ui.devSuper.checked = !!state.dev.superReel;
   ui.devSkip.checked = !!state.dev.skipMaths;
   ui.devLuck.checked = !!state.dev.luck10;
-  const labels = { swim: "Lucky swim-up", yingyang: "Ying Yang Rod", monster: "Loch Lochy Monster" };
+  const labels = {
+    swim: "Lucky swim-up",
+    shiny: "Shiny fish",
+    yingyang: "Ying Yang Rod",
+    monster: "Loch Lochy Monster",
+    "shiny-monster": "✨ Shiny Loch Lochy Monster"
+  };
   ui.devForce.textContent = state.dev.force ? "Next cast: " + labels[state.dev.force] : "Next cast: normal";
   ui.dev.querySelectorAll("[data-act]").forEach((b) => {
-    const map = { "force-swim": "swim", "force-rod": "yingyang", "force-boss": "monster" };
+    const map = {
+      "force-swim": "swim",
+      "force-shiny": "shiny",
+      "force-rod": "yingyang",
+      "force-boss": "monster",
+      "force-shiny-boss": "shiny-monster"
+    };
     if (map[b.dataset.act]) b.classList.toggle("armed", state.dev.force === map[b.dataset.act]);
   });
   const resetBtn = ui.dev.querySelector('[data-act="reset"]');
@@ -2962,6 +3309,23 @@ function updateAmbient(dt) {
       pushParticle({ x: tip.x + Math.cos(a) * 8, y: tip.y + Math.sin(a) * 8, vx: Math.cos(a) * 10, vy: Math.sin(a) * 10, life: 0.6, max: 0.6, r: 2, color: Math.random() < 0.5 ? "#111" : "#f5f5f5", g: 0, kind: "dot" });
     }
   }
+  if (rt.pending && rt.pending.shiny && rt.hookX && (rt.phase === "waiting" || rt.phase === "bite" || rt.phase === "reeling" || rt.phase === "maths" || rt.phase === "landing")) {
+    const rate = rt.pending.fish && rt.pending.fish.boss ? 28 : 16;
+    if (Math.random() < dt * rate) {
+      pushParticle({
+        x: rt.hookX + (Math.random() - 0.5) * 48,
+        y: rt.hookY + (Math.random() - 0.5) * 26,
+        vx: (Math.random() - 0.5) * 24,
+        vy: -14 - Math.random() * 24,
+        life: 0.75,
+        max: 0.75,
+        r: 1.6 + Math.random() * 1.8,
+        color: Math.random() < 0.65 ? "#ffe98c" : "#bdf8ff",
+        g: -6,
+        kind: "dot"
+      });
+    }
+  }
   rt.particles.forEach((p) => {
     p.life -= dt;
     p.x += p.vx * dt;
@@ -3034,25 +3398,32 @@ function update(dt) {
 }
 
 function draw() {
-  const canvas = ui.view;
-  const ctx = canvas.getContext("2d");
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
-  const W = canvas.clientWidth || 800;
-  const H = canvas.clientHeight || 600;
-  rt.W = W; rt.H = H;
-  if (canvas.width !== Math.floor(W * dpr) || canvas.height !== Math.floor(H * dpr)) {
-    canvas.width = Math.max(1, Math.floor(W * dpr));
-    canvas.height = Math.max(1, Math.floor(H * dpr));
+  const modalOpen = !ui.victory.hidden || !ui.dex.hidden || !ui.card.hidden;
+  const now = performance.now();
+  if (!modalOpen) {
+    const canvas = ui.view;
+    const ctx = canvas.getContext("2d");
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const W = canvas.clientWidth || 800;
+    const H = canvas.clientHeight || 600;
+    rt.W = W; rt.H = H;
+    if (canvas.width !== Math.floor(W * dpr) || canvas.height !== Math.floor(H * dpr)) {
+      canvas.width = Math.max(1, Math.floor(W * dpr));
+      canvas.height = Math.max(1, Math.floor(H * dpr));
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.save();
+    if (rt.shake > 0 && !rt.reduce) ctx.translate((Math.random() - 0.5) * rt.shake, (Math.random() - 0.5) * rt.shake);
+    drawScene(ctx, W, H);
+    ctx.restore();
   }
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.clearRect(0, 0, W, H);
-  ctx.save();
-  if (rt.shake > 0 && !rt.reduce) ctx.translate((Math.random() - 0.5) * rt.shake, (Math.random() - 0.5) * rt.shake);
-  drawScene(ctx, W, H);
-  ctx.restore();
-  if (!ui.card.hidden && rt.payload && rt.payload.fish) drawPortrait(ui.cardFish, rt.payload.fish, rt.payload.cm, "full");
-  else if (!ui.card.hidden && rt.payload && rt.payload.type === "rod") drawPortrait(ui.cardFish, null, 0, "rod");
-  if (!ui.victory.hidden && rt.payload && rt.payload.fish) drawPortrait(ui.vicFish, rt.payload.fish, rt.payload.cm, "full");
+  if (!rt.lastPortrait || now - rt.lastPortrait >= 80) {
+    rt.lastPortrait = now;
+    if (!ui.card.hidden && rt.payload && rt.payload.fish) drawPortrait(ui.cardFish, rt.payload.fish, rt.payload.cm, "full", { shiny: !!rt.payload.shiny });
+    else if (!ui.card.hidden && rt.payload && rt.payload.type === "rod") drawPortrait(ui.cardFish, null, 0, "rod");
+    if (!ui.victory.hidden && rt.payload && rt.payload.fish) drawPortrait(ui.vicFish, rt.payload.fish, rt.payload.cm, "full", { shiny: !!rt.payload.shiny });
+  }
 }
 
 function syncAction() {
@@ -3081,7 +3452,9 @@ function syncAction() {
   const showReel = fishing && (rt.phase === "reeling" || rt.phase === "maths");
   ui.reel.hidden = !showReel;
   if (showReel && rt.pending) {
-    ui.reelName.textContent = rt.pending.type === "rod" ? "Ying Yang Rod" : rt.pending.fish.name;
+    const isShiny = !!(rt.pending.type === "fish" && rt.pending.shiny);
+    ui.reelName.textContent = rt.pending.type === "rod" ? "Ying Yang Rod" : (isShiny ? "✨ Shiny " + rt.pending.fish.name : rt.pending.fish.name);
+    ui.reelName.classList.toggle("shiny-name", isShiny);
     const pct = Math.max(0, Math.round(rt.line * 100));
     ui.reelLine.textContent = "Line " + pct + "%";
     ui.reelLine.style.color = pct < 35 ? "#ff8d7a" : "#d5e6df";
@@ -3092,6 +3465,7 @@ function syncAction() {
   }
   ui.banner.hidden = !(rt.bannerT > 0 && rt.banner);
   if (!ui.banner.hidden) {
+    ui.banner.classList.toggle("shiny", !!(rt.pending && rt.pending.shiny));
     ui.bannerMain.textContent = rt.banner;
     ui.bannerSub.textContent = rt.sub || "";
   }
@@ -3103,12 +3477,12 @@ function syncAction() {
   }
   if (fishing && Math.floor(state.stats.play) !== rt.shownPlay) {
     rt.shownPlay = Math.floor(state.stats.play);
-    const nodes = ui.statsBox.querySelectorAll("div");
-    if (nodes[5]) {
-      nodes[5].textContent = "Time ";
+    const timeNode = ui.statsBox.querySelector('[data-stat="time"]');
+    if (timeNode) {
+      timeNode.textContent = "Time ";
       const b = document.createElement("b");
       b.textContent = formatTime(state.stats.play);
-      nodes[5].appendChild(b);
+      timeNode.appendChild(b);
     }
   }
 }
@@ -3142,7 +3516,9 @@ function onSpace(down) {
 function showPlay() {
   state.screen = "play";
   document.body.classList.add("playing");
+  document.body.dataset.state = "playing";
   ui.start.hidden = true;
+  if (document.activeElement && typeof document.activeElement.blur === "function") document.activeElement.blur();
   audio.ensure();
   save();
   refresh();
@@ -3154,7 +3530,10 @@ function refreshStart() {
   ui.startPlay.hidden = has;
   ui.startContinue.hidden = !has;
   ui.startNew.hidden = !has;
-  ui.startMeta.textContent = has ? ("Zone " + state.zone + " · " + formatMoney(state.money) + " · Fishdex " + dexCaughtCount() + " / 150") : "Twelve zones. One monster. A hundred and fifty fish.";
+  const shinies = dexShinyCount();
+  ui.startMeta.textContent = has
+    ? ("Zone " + state.zone + " · " + formatMoney(state.money) + " · Fishdex " + dexCaughtCount() + " / 150" + (shinies ? " · ✨ " + shinies + " shinies" : ""))
+    : "Twelve zones. One monster. A hundred and fifty fish — each with a shiny variant.";
 }
 
 function resize() {
@@ -3206,6 +3585,13 @@ function bind() {
     ui[id].addEventListener("input", renderDex);
     ui[id].addEventListener("change", renderDex);
   });
+  if (ui.dexShinyToggle) {
+    ui.dexShinyToggle.addEventListener("click", () => {
+      rt.dexGlobalShiny = !rt.dexGlobalShiny;
+      rt.dexCardShiny = {};
+      renderDex();
+    });
+  }
   ui.cardOk.addEventListener("click", dismissCard);
   ui.mathsForm.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -3259,13 +3645,35 @@ function bind() {
       FISH.forEach((f) => {
         if (!state.dex[f.id]) {
           const cm = estCm(f);
-          state.dex[f.id] = { count: 1, best: cm, value: fishValue(f, cm, rodById(state.rod), false) };
+          state.dex[f.id] = { count: 1, best: cm, value: fishValue(f, cm, rodById(state.rod), false, false), shinyCount: 0, shinyBest: 0 };
         }
       });
       state.monsterCaught = true;
       save(); refresh();
-    } else if (act === "force-swim" || act === "force-rod" || act === "force-boss") {
-      const map = { "force-swim": "swim", "force-rod": "yingyang", "force-boss": "monster" };
+    } else if (act === "dex-shiny") {
+      FISH.forEach((f) => {
+        const cm = estCm(f);
+        const prev = state.dex[f.id];
+        const val = fishValue(f, cm, rodById(state.rod), false, true);
+        state.dex[f.id] = {
+          count: Math.max(1, prev ? prev.count : 0),
+          best: Math.max(cm, prev ? prev.best : 0),
+          value: Math.max(val, prev ? prev.value : 0),
+          shinyCount: Math.max(1, prev ? prev.shinyCount || 0 : 0),
+          shinyBest: Math.max(cm, prev ? prev.shinyBest || 0 : 0)
+        };
+      });
+      state.monsterCaught = true;
+      state.stats.shinies = Math.max(state.stats.shinies || 0, FISH.length);
+      save(); refresh(); toast("All 150 shinies unlocked.");
+    } else if (act === "force-swim" || act === "force-shiny" || act === "force-rod" || act === "force-boss" || act === "force-shiny-boss") {
+      const map = {
+        "force-swim": "swim",
+        "force-shiny": "shiny",
+        "force-rod": "yingyang",
+        "force-boss": "monster",
+        "force-shiny-boss": "shiny-monster"
+      };
       state.dev.force = state.dev.force === map[act] ? null : map[act];
       renderDev();
     } else if (act === "reset") {
@@ -3381,6 +3789,7 @@ function boot() {
   cacheDom();
   resetRuntime();
   rt.reduce = prefersReduced();
+  document.body.dataset.state = "title";
   load();
   spawnSchool();
   bind();
@@ -3390,11 +3799,18 @@ function boot() {
   resize();
   if (typeof ResizeObserver === "function") new ResizeObserver(resize).observe(ui.stage);
   window.addEventListener("resize", resize);
+  if (typeof location !== "undefined" && new URLSearchParams(location.search).get("autostart") === "1") {
+    showPlay();
+  }
   requestAnimationFrame(loop);
 }
 
 if (typeof window === "undefined") {
-  globalThis.__loch = { FISH, ZONES, RODS, makeQuestion, fishValue, estimateWeight, rollLength, fightPower, estCm, PAY };
+  globalThis.__loch = {
+    FISH, ZONES, RODS, makeQuestion, fishValue, estimateWeight, rollLength, fightPower, estCm, PAY,
+    SHINY_BASE_RATE, BOSS_SHINY_RATE, SHINY_VALUE_MULT, BOSS_SHINY_VALUE_MULT,
+    shinyChance, rollShiny, paletteOf, mathsKind, bossFish
+  };
 } else {
   try { boot(); }
   catch (err) {
