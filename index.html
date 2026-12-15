@@ -200,23 +200,83 @@
   .reel-head .shiny-name { color: #ffe999; font-weight: 750; }
   .dex-shiny-summary {
     display: flex; justify-content: space-between; align-items: center;
-    margin: 0; font-size: 13px; color: #f0d48a;
+    margin: 2px 0 0; font-size: 13px; color: #f0d48a;
   }
   .dex-shiny-summary b { font-variant-numeric: tabular-nums; color: #fff2b2; }
-  .sheet.wide { width: min(1040px, 100%); max-height: min(92vh, 900px); display: flex; flex-direction: column; }
+  .dex-bar.shiny > div { background: linear-gradient(90deg, #b8842a, #ffe999); }
+  .dex-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .dex-shiny-btn {
+    border-color: rgba(240, 212, 138, 0.45);
+    color: #ffe7a8;
+    background: rgba(240, 212, 138, 0.1);
+    font-weight: 650;
+  }
+  .dex-shiny-btn:hover { background: rgba(240, 212, 138, 0.18); }
+  .sheet.wide { width: min(1040px, 100%); max-height: min(92vh, 900px); display: flex; flex-direction: column; gap: 8px; }
+  .sheet.wide.shiny-mode {
+    border-color: rgba(244, 214, 124, 0.65);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5), 0 0 28px rgba(240, 212, 138, 0.12);
+  }
+  .dex-tabs {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    background: rgba(5, 13, 16, 0.72); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px; padding: 4px;
+  }
+  .dex-tab {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 8px 12px; border-radius: 9px; border: 1px solid transparent;
+    background: transparent; color: var(--muted); font-size: 13px; font-weight: 650;
+  }
+  .dex-tab b { font-variant-numeric: tabular-nums; font-size: 12px; opacity: 0.9; }
+  .dex-tab[aria-selected="true"] {
+    background: #1a373f; color: var(--ink); border-color: rgba(228, 194, 122, 0.45);
+  }
+  .dex-tab.shiny-tab { color: #e2c985; }
+  .dex-tab.shiny-tab[aria-selected="true"] {
+    background: linear-gradient(135deg, #4b3610, #23223b);
+    color: #fff2b8; border-color: #f5d87e;
+  }
+  .dex-shiny-banner {
+    display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: space-between;
+    padding: 10px 12px; border-radius: 12px;
+    background: linear-gradient(135deg, rgba(66, 48, 16, 0.42), rgba(22, 26, 40, 0.65));
+    border: 1px solid rgba(240, 212, 138, 0.42);
+  }
+  .dex-shiny-prog { flex: 1 1 260px; display: grid; gap: 6px; }
+  .dex-shiny-prog-head {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+    font-size: 13px; color: #f6e1a4;
+  }
+  .dex-shiny-prog-head b { font-variant-numeric: tabular-nums; color: #fff4c4; }
+  .dex-shiny-stats { display: flex; flex-wrap: wrap; gap: 8px; }
+  .dex-shiny-stat {
+    background: rgba(6, 14, 16, 0.68); border: 1px solid rgba(240, 212, 138, 0.24);
+    border-radius: 10px; padding: 6px 10px; display: grid; gap: 1px; min-width: 112px;
+  }
+  .dex-shiny-stat span { font-size: 11px; color: var(--muted); }
+  .dex-shiny-stat b { font-size: 13px; color: #ffe7a8; font-variant-numeric: tabular-nums; }
+  .dex-shiny-stat.caught {
+    border-color: #f5d87e;
+    background: linear-gradient(135deg, rgba(84, 59, 14, 0.55), rgba(43, 33, 68, 0.55));
+  }
+  .dex-shiny-stat.caught b { color: #fff4bc; }
   .filters { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
   .filters input, .filters select { flex: 1; min-width: 120px; background: #061014; color: white; border: 1px solid #345058; border-radius: 8px; padding: 8px; }
   .dex-shiny-toggle { flex: 0 0 auto; padding: 8px 12px; border-radius: 8px; }
   .dex-shiny-toggle[aria-pressed="true"] {
     background: linear-gradient(#f0d48a, #c4963a); color: #261806; border-color: #f6dc8b; font-weight: 750;
   }
-  .dex-grid { overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; min-height: 0; }
+  .dex-grid { overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; min-height: 0; align-content: start; }
   .dex-card { background: #0e1c20; border-radius: 10px; padding: 6px; border: 1px solid rgba(255,255,255,0.06); }
   .dex-card.has-shiny { border-color: rgba(240, 212, 138, 0.45); }
   .dex-card.showing-shiny {
     border-color: #f4d67c;
     background: linear-gradient(180deg, #1b2422, #121822);
     box-shadow: inset 0 0 0 1px rgba(244, 214, 124, 0.2);
+  }
+  .dex-card.shiny-missing {
+    background: #0b1418;
+    border-color: rgba(240, 212, 138, 0.14);
   }
   .dex-card canvas { width: 100%; height: 72px; border-radius: 8px; display: block; }
   .dex-card-head { display: flex; justify-content: space-between; align-items: center; gap: 4px; margin-top: 4px; }
@@ -230,7 +290,16 @@
   .shiny-pill-btn[aria-pressed="true"] {
     background: linear-gradient(#f0d48a, #c4963a); color: #261806; border-color: #f6dc8b; font-weight: 750;
   }
+  .shiny-needed-tag {
+    flex: 0 0 auto; font-size: 10px; line-height: 1.2; padding: 2px 6px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); color: var(--muted);
+  }
   .dex-card .sub { color: var(--muted); font-size: 11px; margin-top: 2px; }
+  .dex-empty {
+    grid-column: 1 / -1; text-align: center; padding: 28px 16px;
+    border-radius: 12px; border: 1px dashed rgba(240, 212, 138, 0.28);
+    background: rgba(8, 16, 20, 0.55); color: var(--muted); font-size: 14px;
+  }
   .victory {
     position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 18px; text-align: center;
     background: radial-gradient(ellipse at center, rgba(24, 32, 18, 0.9), rgba(4, 6, 4, 0.94));
@@ -331,7 +400,11 @@
           <p class="dex-count"><span id="dexCountBig">0</span> / 150</p>
           <div class="dex-bar"><div id="dexBar"></div></div>
           <p class="dex-shiny-summary"><span>&#10024; Shiny Fishdex</span><b><span id="shinyCountBig">0</span> / 150</b></p>
-          <button id="dexOpen" class="primary" type="button">Open Fishdex</button>
+          <div class="dex-bar shiny"><div id="shinyBar"></div></div>
+          <div class="dex-actions">
+            <button id="dexOpen" class="primary" type="button">Open Fishdex</button>
+            <button id="dexOpenShiny" class="ghost dex-shiny-btn" type="button">&#10024; Shiny Dex</button>
+          </div>
           <div class="mini-stats" id="statsBox"></div>
           <div class="row-actions">
             <button id="btnSave" class="ghost" type="button">Save</button>
@@ -408,10 +481,39 @@
 </div>
 
 <div id="dex" class="modal" hidden>
-  <div class="sheet wide">
+  <div class="sheet wide" id="dexSheet">
     <div class="row-top">
-      <p class="kicker" style="margin:0">Fishdex</p>
+      <p class="kicker" id="dexTitle" style="margin:0">Fishdex</p>
       <button id="dexClose" class="ghost" type="button">Close</button>
+    </div>
+    <div class="dex-tabs" role="tablist" aria-label="Fishdex mode">
+      <button id="dexTabNormal" class="dex-tab" type="button" role="tab" aria-selected="true">
+        <span>Standard Fishdex</span>
+        <b id="dexTabNormalCount">0 / 150</b>
+      </button>
+      <button id="dexTabShiny" class="dex-tab shiny-tab" type="button" role="tab" aria-selected="false">
+        <span>&#10024; Shiny Fishdex</span>
+        <b id="dexTabShinyCount">0 / 150</b>
+      </button>
+    </div>
+    <div class="dex-shiny-banner" id="dexShinyBanner" hidden>
+      <div class="dex-shiny-prog">
+        <div class="dex-shiny-prog-head">
+          <span>Shiny Collection Progress</span>
+          <b id="dexShinyPct">0 / 150 (0%)</b>
+        </div>
+        <div class="dex-bar shiny"><div id="dexModalShinyBar"></div></div>
+      </div>
+      <div class="dex-shiny-stats">
+        <div class="dex-shiny-stat">
+          <span>Total Shinies Caught</span>
+          <b id="dexShinyTotal">0</b>
+        </div>
+        <div class="dex-shiny-stat" id="dexShinyMonsterStat">
+          <span>Shiny Loch Lochy Monster</span>
+          <b id="dexShinyMonster">Uncaught · 1 in 2,000</b>
+        </div>
+      </div>
     </div>
     <div class="filters">
       <input id="dexSearch" type="search" placeholder="Search caught fish" aria-label="Search fish" />
@@ -426,7 +528,7 @@
       </select>
       <button id="dexShinyToggle" class="ghost dex-shiny-toggle" type="button" aria-pressed="false">&#10024; View Shinies</button>
     </div>
-    <p class="fine" id="dexShowing"></p>
+    <p class="fine" id="dexShowing" style="margin:0"></p>
     <div class="dex-grid" id="dexGrid"></div>
   </div>
 </div>
@@ -1038,6 +1140,7 @@ function resetRuntime() {
   rt.boatClicks = [];
   rt.drag = null;
   rt.reduce = false;
+  rt.dexTab = "normal";
   rt.dexGlobalShiny = false;
   rt.dexCardShiny = {};
 }
@@ -2327,7 +2430,7 @@ function cacheDom() {
     money: $("money"), rodName: $("rodName"), zoneName: $("zoneName"), objective: $("objective"),
     muteBtn: $("muteBtn"), panelToggle: $("panelToggle"),
     rodList: $("rodList"), zoneList: $("zoneList"),
-    dexCount: $("dexCount"), dexCountBig: $("dexCountBig"), shinyCountBig: $("shinyCountBig"), dexBar: $("dexBar"), dexOpen: $("dexOpen"),
+    dexCount: $("dexCount"), dexCountBig: $("dexCountBig"), shinyCountBig: $("shinyCountBig"), dexBar: $("dexBar"), shinyBar: $("shinyBar"), dexOpen: $("dexOpen"), dexOpenShiny: $("dexOpenShiny"),
     statsBox: $("statsBox"), btnSave: $("btnSave"), btnReset: $("btnReset"),
     hint: $("hint"), castBar: $("castBar"), castMark: $("castMark"), castLabel: $("castLabel"),
     reel: $("reel"), reelName: $("reelName"), reelLine: $("reelLine"), sweet: $("sweet"), marker: $("marker"), prog: $("prog"),
@@ -2339,7 +2442,12 @@ function cacheDom() {
     maths: $("maths"), mathsCard: $("mathsCard"), mathsKicker: $("mathsKicker"), timerFill: $("timerFill"),
     mathsQ: $("mathsQ"), mathsForm: $("mathsForm"), mathsInput: $("mathsInput"), mathsChoices: $("mathsChoices"), mathsFeedback: $("mathsFeedback"),
     victory: $("victory"), vicKicker: $("vicKicker"), vicFish: $("vicFish"), vicTitle: $("vicTitle"), vicBy: $("vicBy"), vicSize: $("vicSize"), vicStats: $("vicStats"), vicKeep: $("vicKeep"),
-    dex: $("dex"), dexSearch: $("dexSearch"), dexZone: $("dexZone"), dexRarity: $("dexRarity"), dexStatus: $("dexStatus"), dexShinyToggle: $("dexShinyToggle"), dexGrid: $("dexGrid"), dexClose: $("dexClose"), dexShowing: $("dexShowing"),
+    dex: $("dex"), dexSheet: $("dexSheet"), dexTitle: $("dexTitle"),
+    dexTabNormal: $("dexTabNormal"), dexTabShiny: $("dexTabShiny"),
+    dexTabNormalCount: $("dexTabNormalCount"), dexTabShinyCount: $("dexTabShinyCount"),
+    dexShinyBanner: $("dexShinyBanner"), dexShinyPct: $("dexShinyPct"), dexModalShinyBar: $("dexModalShinyBar"),
+    dexShinyTotal: $("dexShinyTotal"), dexShinyMonsterStat: $("dexShinyMonsterStat"), dexShinyMonster: $("dexShinyMonster"),
+    dexSearch: $("dexSearch"), dexZone: $("dexZone"), dexRarity: $("dexRarity"), dexStatus: $("dexStatus"), dexShinyToggle: $("dexShinyToggle"), dexGrid: $("dexGrid"), dexClose: $("dexClose"), dexShowing: $("dexShowing"),
     confirm: $("confirm"), confirmText: $("confirmText"), confirmYes: $("confirmYes"), confirmNo: $("confirmNo"),
     live: $("live"), gate: $("gate"), gateInput: $("gateInput"),
     dev: $("dev"), devDrag: $("devDrag"), devClose: $("devClose"), devRods: $("devRods"),
@@ -2347,15 +2455,72 @@ function cacheDom() {
   };
 }
 
+function dexSummary(dex, fishList, stats) {
+  const list = fishList || FISH;
+  const map = dex || {};
+  let caught = 0;
+  let shinyCaught = 0;
+  let shinySum = 0;
+  let shinyMonster = !!(stats && stats.shinyMonsters > 0);
+  const byZone = {};
+  list.forEach((f) => {
+    if (!byZone[f.zone]) byZone[f.zone] = { total: 0, caught: 0, shinyCaught: 0 };
+    byZone[f.zone].total++;
+    const e = map[f.id];
+    if (e && e.count > 0) {
+      caught++;
+      byZone[f.zone].caught++;
+    }
+    if (e && e.shinyCount > 0) {
+      shinyCaught++;
+      shinySum += e.shinyCount | 0;
+      byZone[f.zone].shinyCaught++;
+      if (f.boss) shinyMonster = true;
+    }
+  });
+  const total = list.length;
+  const shinyPct = total ? Math.round((shinyCaught / total) * 1000) / 10 : 0;
+  const totalShinies = Math.max((stats && stats.shinies) || 0, shinySum);
+  return { total, caught, shinyCaught, shinyPct, totalShinies, shinyMonster, byZone };
+}
+
+function filterDexFish(fishList, dex, opts) {
+  const list = fishList || FISH;
+  const map = dex || {};
+  const o = opts || {};
+  const tab = o.tab === "shiny" ? "shiny" : "normal";
+  const zf = +o.zone || 0;
+  const rf = o.rarity || "";
+  const status = o.status || "all";
+  const q = String(o.query || "").trim().toLowerCase();
+  return list.filter((f) => {
+    if (zf && f.zone !== zf) return false;
+    if (rf && f.rarity !== rf) return false;
+    const entry = map[f.id];
+    const caught = !!(entry && entry.count > 0);
+    const hasShiny = !!(entry && entry.shinyCount > 0);
+    if (tab === "shiny") {
+      if ((status === "caught" || status === "shiny") && !hasShiny) return false;
+      if ((status === "uncaught" || status === "missing-shiny") && hasShiny) return false;
+    } else {
+      if (status === "caught" && !caught) return false;
+      if (status === "uncaught" && caught) return false;
+      if (status === "shiny" && !hasShiny) return false;
+      if (status === "missing-shiny" && hasShiny) return false;
+    }
+    if (q) {
+      const known = caught || hasShiny;
+      if (!known || f.name.toLowerCase().indexOf(q) < 0) return false;
+    }
+    return true;
+  });
+}
+
 function dexCaughtCount() {
-  let n = 0;
-  FISH.forEach((f) => { if (state.dex[f.id] && state.dex[f.id].count > 0) n++; });
-  return n;
+  return dexSummary(state.dex, FISH, state.stats).caught;
 }
 function dexShinyCount() {
-  let n = 0;
-  FISH.forEach((f) => { if (state.dex[f.id] && state.dex[f.id].shinyCount > 0) n++; });
-  return n;
+  return dexSummary(state.dex, FISH, state.stats).shinyCaught;
 }
 function inFight() {
   return ["charging", "casting", "waiting", "bite", "reeling", "maths", "landing", "escape"].indexOf(rt.phase) >= 0;
@@ -2449,12 +2614,12 @@ function refresh() {
   ui.objective.classList.toggle("done", state.monsterCaught);
   ui.muteBtn.textContent = state.mute ? "Muted" : "Sound on";
   ui.muteBtn.setAttribute("aria-pressed", state.mute ? "true" : "false");
-  const caught = dexCaughtCount();
-  const shinyCaught = dexShinyCount();
-  ui.dexCount.textContent = String(caught);
-  ui.dexCountBig.textContent = String(caught);
-  if (ui.shinyCountBig) ui.shinyCountBig.textContent = String(shinyCaught);
-  ui.dexBar.style.width = (caught / 150 * 100) + "%";
+  const summary = dexSummary(state.dex, FISH, state.stats);
+  ui.dexCount.textContent = String(summary.caught);
+  ui.dexCountBig.textContent = String(summary.caught);
+  if (ui.shinyCountBig) ui.shinyCountBig.textContent = String(summary.shinyCaught);
+  ui.dexBar.style.width = (summary.caught / summary.total * 100) + "%";
+  if (ui.shinyBar) ui.shinyBar.style.width = (summary.shinyCaught / summary.total * 100) + "%";
   const best = state.stats.bestCm ? state.stats.bestName + " · " + formatLength(state.stats.bestCm) : "—";
   ui.statsBox.innerHTML = "";
   const bits = [
@@ -3109,44 +3274,177 @@ function keepPlaying() {
   refresh();
 }
 
+function setDexTab(tab) {
+  const next = tab === "shiny" ? "shiny" : "normal";
+  rt.dexTab = next;
+  rt.dexCardShiny = {};
+  if (ui.dexStatus) {
+    if (next === "shiny") {
+      if (ui.dexStatus.value === "shiny") ui.dexStatus.value = "caught";
+      else if (ui.dexStatus.value === "missing-shiny") ui.dexStatus.value = "uncaught";
+    }
+  }
+  renderDex();
+}
+
+function openDex(tab) {
+  if (inFight()) { toast("Finish this cast first."); return; }
+  if (tab) rt.dexTab = tab === "shiny" ? "shiny" : "normal";
+  ui.dex.hidden = false;
+  setDexTab(rt.dexTab || "normal");
+}
+
+function syncDexFilterLabels(isShinyTab, summary) {
+  if (ui.dexZone) {
+    Array.from(ui.dexZone.options).forEach((opt) => {
+      const zid = +opt.value;
+      if (!zid) {
+        opt.textContent = isShinyTab
+          ? ("All zones (✨ " + summary.shinyCaught + "/" + summary.total + ")")
+          : ("All zones (" + summary.caught + "/" + summary.total + ")");
+      } else {
+        const z = zoneById(zid);
+        const zs = summary.byZone[zid] || { total: 0, caught: 0, shinyCaught: 0 };
+        opt.textContent = z.id + " · " + z.name + (
+          isShinyTab
+            ? (" (✨ " + zs.shinyCaught + "/" + zs.total + ")")
+            : (" (" + zs.caught + "/" + zs.total + ")")
+        );
+      }
+    });
+  }
+  if (ui.dexStatus) {
+    Array.from(ui.dexStatus.options).forEach((opt) => {
+      if (opt.value === "caught") opt.textContent = isShinyTab ? "Shiny caught ✨" : "Caught";
+      else if (opt.value === "uncaught") opt.textContent = isShinyTab ? "Shiny not yet caught" : "Not yet";
+      else if (opt.value === "shiny" || opt.value === "missing-shiny") opt.hidden = isShinyTab;
+    });
+  }
+}
+
 function renderDex() {
+  const isShinyTab = rt.dexTab === "shiny";
+  const summary = dexSummary(state.dex, FISH, state.stats);
+  if (ui.dexSheet) ui.dexSheet.classList.toggle("shiny-mode", isShinyTab);
+  if (ui.dexTitle) ui.dexTitle.textContent = isShinyTab ? "✨ Shiny Fishdex" : "Fishdex";
+  if (ui.dexTabNormal) ui.dexTabNormal.setAttribute("aria-selected", isShinyTab ? "false" : "true");
+  if (ui.dexTabShiny) ui.dexTabShiny.setAttribute("aria-selected", isShinyTab ? "true" : "false");
+  if (ui.dexTabNormalCount) ui.dexTabNormalCount.textContent = summary.caught + " / " + summary.total;
+  if (ui.dexTabShinyCount) ui.dexTabShinyCount.textContent = summary.shinyCaught + " / " + summary.total;
+  if (ui.dexShinyBanner) ui.dexShinyBanner.hidden = !isShinyTab;
+  if (ui.dexShinyPct) ui.dexShinyPct.textContent = summary.shinyCaught + " / " + summary.total + " (" + summary.shinyPct + "%)";
+  if (ui.dexModalShinyBar) ui.dexModalShinyBar.style.width = (summary.shinyCaught / summary.total * 100) + "%";
+  if (ui.dexShinyTotal) ui.dexShinyTotal.textContent = String(summary.totalShinies);
+  if (ui.dexShinyMonster) {
+    ui.dexShinyMonster.textContent = summary.shinyMonster ? "✨ Caught!" : "Uncaught · 1 in 2,000";
+  }
+  if (ui.dexShinyMonsterStat) ui.dexShinyMonsterStat.classList.toggle("caught", summary.shinyMonster);
+  if (ui.dexShinyToggle) {
+    ui.dexShinyToggle.hidden = isShinyTab;
+    ui.dexShinyToggle.setAttribute("aria-pressed", rt.dexGlobalShiny ? "true" : "false");
+    ui.dexShinyToggle.textContent = rt.dexGlobalShiny ? "✨ Viewing Shinies" : "✨ View Shinies";
+  }
+  syncDexFilterLabels(isShinyTab, summary);
+
   const q = ui.dexSearch.value.trim().toLowerCase();
   const zf = +ui.dexZone.value || 0;
   const rf = ui.dexRarity.value;
   const status = ui.dexStatus.value;
-  if (ui.dexShinyToggle) {
-    ui.dexShinyToggle.setAttribute("aria-pressed", rt.dexGlobalShiny ? "true" : "false");
-    ui.dexShinyToggle.textContent = rt.dexGlobalShiny ? "✨ Viewing Shinies" : "✨ View Shinies";
+  const list = filterDexFish(FISH, state.dex, {
+    tab: isShinyTab ? "shiny" : "normal",
+    zone: zf,
+    rarity: rf,
+    status: status,
+    query: q
+  });
+  ui.dexShowing.textContent = isShinyTab
+    ? ("Showing " + list.length + " · ✨ " + summary.shinyCaught + " / " + summary.total + " unique shinies caught (" + summary.totalShinies + " total)")
+    : ("Showing " + list.length + " · " + summary.caught + " / " + summary.total + " caught · ✨ " + summary.shinyCaught + " shinies");
+  ui.dexGrid.innerHTML = "";
+  if (list.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "dex-empty";
+    empty.textContent = isShinyTab
+      ? "No shiny fish match these filters yet — keep casting for rare glints in the loch!"
+      : "No fish match these filters.";
+    ui.dexGrid.appendChild(empty);
+    return;
   }
-  const list = FISH.filter((f) => {
-    if (zf && f.zone !== zf) return false;
-    if (rf && f.rarity !== rf) return false;
+  list.forEach((f) => {
     const entry = state.dex[f.id];
     const caught = !!(entry && entry.count > 0);
     const hasShiny = !!(entry && entry.shinyCount > 0);
-    if (status === "caught" && !caught) return false;
-    if (status === "uncaught" && caught) return false;
-    if (status === "shiny" && !hasShiny) return false;
-    if (status === "missing-shiny" && hasShiny) return false;
-    if (q) {
-      if (!caught || f.name.toLowerCase().indexOf(q) < 0) return false;
+    const card = document.createElement("div");
+    const canvas = document.createElement("canvas");
+    canvas.width = 340; canvas.height = 130;
+
+    if (isShinyTab) {
+      const canCompareNormal = hasShiny && caught && entry.count > entry.shinyCount;
+      const showShiny = hasShiny && (
+        Object.prototype.hasOwnProperty.call(rt.dexCardShiny, f.id)
+          ? !!rt.dexCardShiny[f.id]
+          : true
+      );
+      card.className = "dex-card" + (hasShiny ? " has-shiny" : " shiny-missing") + (showShiny ? " showing-shiny" : "");
+      card.appendChild(canvas);
+      const head = document.createElement("div");
+      head.className = "dex-card-head";
+      const nm = document.createElement("div");
+      nm.className = "nm";
+      nm.textContent = hasShiny
+        ? ((showShiny ? "✨ " : "") + f.name)
+        : (caught ? f.name : "???");
+      head.appendChild(nm);
+      if (hasShiny) {
+        if (canCompareNormal) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "shiny-pill-btn";
+          btn.setAttribute("aria-pressed", showShiny ? "true" : "false");
+          btn.setAttribute("aria-label", (showShiny ? "Compare normal form for " : "Show shiny form for ") + f.name);
+          btn.textContent = "✨ ×" + entry.shinyCount;
+          btn.addEventListener("click", () => {
+            rt.dexCardShiny[f.id] = !showShiny;
+            renderDex();
+          });
+          head.appendChild(btn);
+        } else {
+          const tag = document.createElement("span");
+          tag.className = "shiny-pill-btn";
+          tag.setAttribute("aria-pressed", "true");
+          tag.textContent = "✨ ×" + entry.shinyCount;
+          head.appendChild(tag);
+        }
+      } else {
+        const miss = document.createElement("span");
+        miss.className = "shiny-needed-tag";
+        miss.textContent = "☆ Needed";
+        head.appendChild(miss);
+      }
+      card.appendChild(head);
+      const sub = document.createElement("div");
+      sub.className = "sub";
+      if (hasShiny) {
+        const len = showShiny ? (entry.shinyBest || entry.best) : entry.best;
+        sub.textContent = "Zone " + f.zone + " · " + (showShiny ? "Shiny " : "Normal ") + f.rarity + " · best " + formatLength(len) + " · ×" + (showShiny ? entry.shinyCount : entry.count);
+      } else if (caught) {
+        sub.textContent = "Zone " + f.zone + " · " + f.rarity + " · Shiny not yet caught";
+      } else {
+        sub.textContent = "Zone " + f.zone + " · ??? · Shiny not yet caught";
+      }
+      card.appendChild(sub);
+      ui.dexGrid.appendChild(card);
+      if (hasShiny) drawPortrait(canvas, f, (showShiny ? entry.shinyBest : entry.best) || entry.best || estCm(f), "full", { shiny: showShiny });
+      else drawPortrait(canvas, f, estCm(f), "dex");
+      return;
     }
-    return true;
-  });
-  ui.dexShowing.textContent = "Showing " + list.length + " · ✨ " + dexShinyCount() + " / 150 shinies";
-  ui.dexGrid.innerHTML = "";
-  list.forEach((f) => {
-    const caught = state.dex[f.id];
-    const hasShiny = !!(caught && caught.shinyCount > 0);
+
     const showShiny = hasShiny && (
       Object.prototype.hasOwnProperty.call(rt.dexCardShiny, f.id)
         ? !!rt.dexCardShiny[f.id]
-        : (rt.dexGlobalShiny || status === "shiny" || caught.count === caught.shinyCount)
+        : (rt.dexGlobalShiny || status === "shiny" || entry.count === entry.shinyCount)
     );
-    const card = document.createElement("div");
     card.className = "dex-card" + (hasShiny ? " has-shiny" : "") + (showShiny ? " showing-shiny" : "");
-    const canvas = document.createElement("canvas");
-    canvas.width = 340; canvas.height = 130;
     card.appendChild(canvas);
     if (hasShiny) {
       const head = document.createElement("div");
@@ -3159,7 +3457,7 @@ function renderDex() {
       btn.className = "shiny-pill-btn";
       btn.setAttribute("aria-pressed", showShiny ? "true" : "false");
       btn.setAttribute("aria-label", (showShiny ? "Show normal form for " : "Show shiny form for ") + f.name);
-      btn.textContent = "✨ ×" + caught.shinyCount;
+      btn.textContent = "✨ ×" + entry.shinyCount;
       btn.addEventListener("click", () => {
         rt.dexCardShiny[f.id] = !showShiny;
         renderDex();
@@ -3176,14 +3474,14 @@ function renderDex() {
     const sub = document.createElement("div");
     sub.className = "sub";
     if (caught) {
-      const len = showShiny ? (caught.shinyBest || caught.best) : caught.best;
-      sub.textContent = "Zone " + f.zone + " · " + (showShiny ? "Shiny " : "") + f.rarity + " · best " + formatLength(len) + " · ×" + (showShiny ? caught.shinyCount : caught.count);
+      const len = showShiny ? (entry.shinyBest || entry.best) : entry.best;
+      sub.textContent = "Zone " + f.zone + " · " + (showShiny ? "Shiny " : "") + f.rarity + " · best " + formatLength(len) + " · ×" + (showShiny ? entry.shinyCount : entry.count);
     } else {
       sub.textContent = "Zone " + f.zone + " · ???";
     }
     card.appendChild(sub);
     ui.dexGrid.appendChild(card);
-    if (caught) drawPortrait(canvas, f, (showShiny ? caught.shinyBest : caught.best) || caught.best || estCm(f), "full", { shiny: showShiny });
+    if (caught) drawPortrait(canvas, f, (showShiny ? entry.shinyBest : entry.best) || entry.best || estCm(f), "full", { shiny: showShiny });
     else drawPortrait(canvas, f, estCm(f), "dex");
   });
 }
@@ -3575,11 +3873,10 @@ function bind() {
     if (inFight()) { toast("Finish this cast first."); return; }
     openConfirm("Reset all progress? This cannot be undone.", "Reset", () => hardReset(true));
   });
-  ui.dexOpen.addEventListener("click", () => {
-    if (inFight()) { toast("Finish this cast first."); return; }
-    ui.dex.hidden = false;
-    renderDex();
-  });
+  ui.dexOpen.addEventListener("click", () => openDex("normal"));
+  if (ui.dexOpenShiny) ui.dexOpenShiny.addEventListener("click", () => openDex("shiny"));
+  if (ui.dexTabNormal) ui.dexTabNormal.addEventListener("click", () => setDexTab("normal"));
+  if (ui.dexTabShiny) ui.dexTabShiny.addEventListener("click", () => setDexTab("shiny"));
   ui.dexClose.addEventListener("click", () => { ui.dex.hidden = true; });
   ["dexSearch", "dexZone", "dexRarity", "dexStatus"].forEach((id) => {
     ui[id].addEventListener("input", renderDex);
@@ -3665,6 +3962,7 @@ function bind() {
       });
       state.monsterCaught = true;
       state.stats.shinies = Math.max(state.stats.shinies || 0, FISH.length);
+      state.stats.shinyMonsters = Math.max(state.stats.shinyMonsters || 0, 1);
       save(); refresh(); toast("All 150 shinies unlocked.");
     } else if (act === "force-swim" || act === "force-shiny" || act === "force-rod" || act === "force-boss" || act === "force-shiny-boss") {
       const map = {
@@ -3809,7 +4107,8 @@ if (typeof window === "undefined") {
   globalThis.__loch = {
     FISH, ZONES, RODS, makeQuestion, fishValue, estimateWeight, rollLength, fightPower, estCm, PAY,
     SHINY_BASE_RATE, BOSS_SHINY_RATE, SHINY_VALUE_MULT, BOSS_SHINY_VALUE_MULT,
-    shinyChance, rollShiny, paletteOf, mathsKind, bossFish
+    shinyChance, rollShiny, paletteOf, mathsKind, bossFish,
+    dexSummary, filterDexFish
   };
 } else {
   try { boot(); }

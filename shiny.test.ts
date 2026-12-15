@@ -119,3 +119,71 @@ test("mathsKind triggers shiny challenge for common shinies and marks shiny flag
     shiny: true,
   });
 });
+
+test("dexSummary tracks unique shinies, total shinies, shiny monster, and per-zone counts", () => {
+  const empty = game.dexSummary({}, game.FISH, { shinies: 0, shinyMonsters: 0 });
+  assert.equal(empty.total, 150);
+  assert.equal(empty.caught, 0);
+  assert.equal(empty.shinyCaught, 0);
+  assert.equal(empty.shinyPct, 0);
+  assert.equal(empty.totalShinies, 0);
+  assert.equal(empty.shinyMonster, false);
+
+  const z1Fish = game.FISH.filter((f: any) => f.zone === 1);
+  const boss = game.bossFish();
+  const dex: Record<number, any> = {
+    [z1Fish[0].id]: { count: 4, best: 20, value: 10, shinyCount: 0, shinyBest: 0 },
+    [z1Fish[1].id]: { count: 3, best: 25, value: 30, shinyCount: 2, shinyBest: 24 },
+    [boss.id]: { count: 1, best: 1600, value: 50000, shinyCount: 1, shinyBest: 1600 },
+  };
+  const summary = game.dexSummary(dex, game.FISH, { shinies: 3, shinyMonsters: 1 });
+  assert.equal(summary.caught, 3);
+  assert.equal(summary.shinyCaught, 2);
+  assert.equal(summary.shinyPct, 1.3);
+  assert.equal(summary.totalShinies, 3);
+  assert.equal(summary.shinyMonster, true);
+  assert.equal(summary.byZone[1].caught, 2);
+  assert.equal(summary.byZone[1].shinyCaught, 1);
+  assert.equal(summary.byZone[12].shinyCaught, 1);
+});
+
+test("filterDexFish filters accurately across Standard and Shiny Fishdex tabs", () => {
+  const z1Fish = game.FISH.filter((f: any) => f.zone === 1);
+  const normalOnly = z1Fish[0];
+  const withShiny = z1Fish[1];
+  const uncaught = z1Fish[2];
+  const dex: Record<number, any> = {
+    [normalOnly.id]: { count: 2, best: 18, value: 12, shinyCount: 0, shinyBest: 0 },
+    [withShiny.id]: { count: 1, best: 22, value: 45, shinyCount: 1, shinyBest: 22 },
+  };
+
+  // Shiny tab: "caught" returns only shinies; "uncaught" includes normal-only + never-caught
+  const shinyOnly = game.filterDexFish(game.FISH, dex, { tab: "shiny", status: "caught" });
+  assert.equal(shinyOnly.length, 1);
+  assert.equal(shinyOnly[0].id, withShiny.id);
+
+  const missingShinies = game.filterDexFish(game.FISH, dex, { tab: "shiny", status: "uncaught" });
+  assert.equal(missingShinies.length, 149);
+  assert.ok(missingShinies.some((f: any) => f.id === normalOnly.id));
+  assert.ok(!missingShinies.some((f: any) => f.id === withShiny.id));
+
+  // Standard tab: "caught" returns both normalOnly and withShiny
+  const standardCaught = game.filterDexFish(game.FISH, dex, { tab: "normal", status: "caught" });
+  assert.equal(standardCaught.length, 2);
+
+  // Search works for known normal fish in Shiny tab, and hides completely uncaught fish
+  const searchKnown = game.filterDexFish(game.FISH, dex, {
+    tab: "shiny",
+    zone: 1,
+    query: normalOnly.name.slice(0, 5),
+  });
+  assert.ok(searchKnown.some((f: any) => f.id === normalOnly.id));
+
+  const searchUnknown = game.filterDexFish(game.FISH, dex, {
+    tab: "shiny",
+    zone: 1,
+    query: uncaught.name,
+  });
+  assert.equal(searchUnknown.length, 0);
+});
+
